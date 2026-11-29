@@ -89,7 +89,7 @@ function mutate<T>(fn: (data: Record<string, Order>) => T | Promise<T>): Promise
 
 export function newOrderId(): string {
   const date = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-  return `LF${date}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+  return `MP${date}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
 }
 
 export async function saveOrder(order: Order): Promise<void> {

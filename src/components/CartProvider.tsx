@@ -24,7 +24,7 @@ interface CartContextValue {
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "lf-cart-v1";
+const STORAGE_KEY = "morphr-cart-v1";
 
 export const itemKey = (i: Pick<CartItem, "slug" | "color" | "material">) =>
   `${i.slug}|${i.color}|${i.material}`;

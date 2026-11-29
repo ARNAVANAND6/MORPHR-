@@ -70,7 +70,7 @@ export default function CheckoutPage() {
         amount: data.amount,
         currency: data.currency,
         order_id: data.razorpayOrderId,
-        name: "LayerForge",
+        name: "MORPHR",
         description: `Order ${data.orderId}`,
         prefill: data.prefill,
         notes: { store_order_id: data.orderId },

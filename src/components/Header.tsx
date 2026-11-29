@@ -9,7 +9,7 @@ export function Header() {
     <header className="header">
       <div className="container header-inner">
         <Link href="/" className="logo">
-          <span className="logo-mark">▲</span> LayerForge
+          <span className="logo-mark">▲</span> MORPHR
         </Link>
         <nav className="nav">
           <Link href="/#shop">Shop</Link>

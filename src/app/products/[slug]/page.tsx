@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getProduct(slug);
-  return { title: p ? `${p.name} | LayerForge` : "Not found" };
+  return { title: p ? `${p.name} | MORPHR` : "Not found" };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
