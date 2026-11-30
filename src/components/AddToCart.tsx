@@ -1,85 +1,70 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/products";
 import { useCart } from "./CartProvider";
 
 export function AddToCart({ product }: { product: Product }) {
   const { add } = useCart();
+  const router = useRouter();
   const [color, setColor] = useState(product.colors[0]);
   const [material, setMaterial] = useState<string>(product.materials[0]);
   const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
 
   if (!product.inStock) {
-    return <p className="notice">This model is currently sold out. Check back soon.</p>;
+    return <p className="notice">This one&apos;s sold out. A fresh batch is on the printer.</p>;
   }
+
+  const item = { slug: product.slug, name: product.name, price: product.price, image: product.image, color, material };
 
   return (
     <div className="buy-box">
-      <label>
-        Colour
-        <div className="chips">
+      <div>
+        <div className="opt-label">Choose your colour</div>
+        <div className="options">
           {product.colors.map((c) => (
-            <button
-              key={c}
-              type="button"
-              className={`chip ${c === color ? "chip-active" : ""}`}
-              onClick={() => setColor(c)}
-            >
+            <button key={c} type="button" className={`opt ${c === color ? "opt-on" : ""}`} onClick={() => setColor(c)}>
               {c}
             </button>
           ))}
         </div>
-      </label>
+      </div>
       {product.materials.length > 1 && (
-        <label>
-          Material
-          <div className="chips">
+        <div>
+          <div className="opt-label">Material</div>
+          <div className="options">
             {product.materials.map((m) => (
-              <button
-                key={m}
-                type="button"
-                className={`chip ${m === material ? "chip-active" : ""}`}
-                onClick={() => setMaterial(m)}
-              >
+              <button key={m} type="button" className={`opt ${m === material ? "opt-on" : ""}`} onClick={() => setMaterial(m)}>
                 {m}
               </button>
             ))}
           </div>
-        </label>
+        </div>
       )}
-      <label>
-        Quantity
-        <input
-          type="number"
-          min={1}
-          max={20}
-          value={qty}
-          onChange={(e) => setQty(Math.max(1, Math.min(20, Number(e.target.value) || 1)))}
-          className="qty"
-        />
-      </label>
-      <div className="row">
+      <div>
+        <div className="opt-label">Quantity</div>
+        <div className="stepper">
+          <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease">−</button>
+          <span>{qty}</span>
+          <button type="button" onClick={() => setQty((q) => Math.min(20, q + 1))} aria-label="Increase">+</button>
+        </div>
+      </div>
+      <div className="buy-buttons">
+        <button className="btn btn-yellow" onClick={() => add(item, qty)}>
+          Add to cart <span aria-hidden>↗</span>
+        </button>
         <button
-          className="btn btn-primary"
+          className="btn btn-blue"
           onClick={() => {
-            add(
-              { slug: product.slug, name: product.name, price: product.price, image: product.image, color, material },
-              qty,
-            );
-            setAdded(true);
+            add(item, qty);
+            router.push("/checkout");
           }}
         >
-          Add to cart
+          Buy now <span aria-hidden>↗</span>
         </button>
-        {added && (
-          <Link href="/cart" className="btn btn-ghost">
-            Go to cart →
-          </Link>
-        )}
       </div>
+      <a href="#details" className="details-link">Full product details</a>
     </div>
   );
 }

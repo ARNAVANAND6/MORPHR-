@@ -74,7 +74,7 @@ export default function CheckoutPage() {
         description: `Order ${data.orderId}`,
         prefill: data.prefill,
         notes: { store_order_id: data.orderId },
-        theme: { color: "#ff6b35" },
+        theme: { color: "#2B59C3" },
         handler: async (resp: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           const v = await fetch("/api/payment/verify", {
             method: "POST",
@@ -115,7 +115,7 @@ export default function CheckoutPage() {
   return (
     <div className="container section">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
-      <h1>Checkout</h1>
+      <h1 className="display display-sm">Check<em>out</em></h1>
       <div className="cart-grid">
         <form className="form" onSubmit={pay}>
           <h2>Shipping address</h2>
