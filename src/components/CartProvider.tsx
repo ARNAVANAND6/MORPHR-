@@ -21,6 +21,9 @@ interface CartContextValue {
   setQuantity: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
+  /** Last item added, used for the "added to cart" toast */
+  toast: { name: string; at: number } | null;
+  dismissToast: () => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -32,6 +35,7 @@ export const itemKey = (i: Pick<CartItem, "slug" | "color" | "material">) =>
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
+  const [toast, setToast] = useState<{ name: string; at: number } | null>(null);
 
   useEffect(() => {
     try {
@@ -56,7 +60,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, { ...item, quantity: qty }];
     });
+    setToast({ name: item.name, at: Date.now() });
   }, []);
+
+  const dismissToast = useCallback(() => setToast(null), []);
 
   const setQuantity = useCallback((key: string, qty: number) => {
     setItems((prev) =>
@@ -80,8 +87,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setQuantity,
       remove,
       clear,
+      toast,
+      dismissToast,
     }),
-    [items, ready, add, setQuantity, remove, clear],
+    [items, ready, add, setQuantity, remove, clear, toast, dismissToast],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

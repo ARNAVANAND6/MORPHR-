@@ -8,6 +8,10 @@ export interface Product {
   description: string;
   /** Price in INR (rupees, GST inclusive) */
   price: number;
+  /** Optional "compare at" price shown struck through */
+  mrp?: number;
+  /** One-line hook shown above the product title */
+  tagline: string;
   materials: Material[];
   colors: string[];
   /** Package dimensions for shipping (cm) and weight (kg) */
@@ -28,6 +32,8 @@ export const products: Product[] = [
     description:
       "A fully articulated, print-in-place dragon with 40+ moving segments. Flexes, curls and poses. A crowd favourite on any desk.",
     price: 1299,
+    tagline: "Forty segments. Zero glue. All attitude.",
+    mrp: 1999,
     materials: ["PLA"],
     colors: ["Silk Gold", "Galaxy Black", "Rainbow"],
     dimensions: { length: 30, breadth: 12, height: 8 },
@@ -45,6 +51,8 @@ export const products: Product[] = [
     description:
       "Geometric planter with a hidden drainage tray. Printed in PETG so it's water-safe. Fits a 10 cm nursery pot.",
     price: 649,
+    tagline: "Sharp angles for soft leaves.",
+    mrp: 899,
     materials: ["PETG"],
     colors: ["Matte White", "Sage Green", "Terracotta"],
     dimensions: { length: 14, breadth: 14, height: 14 },
@@ -62,6 +70,8 @@ export const products: Product[] = [
     description:
       "Sturdy, weighted-base headphone stand with a cable hook. Holds over-ear headphones up to 500 g.",
     price: 899,
+    tagline: "Give your cans a throne.",
+    mrp: 1299,
     materials: ["PLA", "PETG"],
     colors: ["Charcoal", "Arctic White"],
     dimensions: { length: 18, breadth: 14, height: 28 },
@@ -78,6 +88,8 @@ export const products: Product[] = [
     description:
       "28 mm tabletop-scale knights printed in high-detail 8K resin. Unpainted and primed grey, ready for your brushes.",
     price: 1499,
+    tagline: "Your next campaign starts here.",
+    mrp: 1999,
     materials: ["Resin"],
     colors: ["Primer Grey"],
     dimensions: { length: 12, breadth: 10, height: 6 },
@@ -95,6 +107,8 @@ export const products: Product[] = [
     description:
       "Send us a photo and we'll print it as a lithophane cylinder lamp with a warm LED base. Your photo appears when lit.",
     price: 1999,
+    tagline: "Your photo, hidden until the light hits it.",
+    mrp: 2799,
     materials: ["PLA"],
     colors: ["Natural White"],
     dimensions: { length: 15, breadth: 15, height: 22 },
@@ -111,6 +125,7 @@ export const products: Product[] = [
     description:
       "Grippy TPU cable clips with adhesive backs. Tame the charger spaghetti behind your desk.",
     price: 299,
+    tagline: "Cable chaos, handled.",
     materials: ["TPU"],
     colors: ["Black", "Neon Mix"],
     dimensions: { length: 10, breadth: 8, height: 3 },
@@ -127,6 +142,8 @@ export const products: Product[] = [
     description:
       "Textured moon surface printed from NASA elevation data, with a USB rechargeable touch LED.",
     price: 1199,
+    tagline: "The moon, scaled down to your desk.",
+    mrp: 1599,
     materials: ["PLA"],
     colors: ["Lunar White"],
     dimensions: { length: 15, breadth: 15, height: 15 },
@@ -143,6 +160,8 @@ export const products: Product[] = [
     description:
       "Tilt-adjustable stand for phones and small tablets, with a slot for the charging cable.",
     price: 399,
+    tagline: "Hands-free, any angle.",
+    mrp: 599,
     materials: ["PLA", "PETG"],
     colors: ["Space Grey", "Ocean Blue", "Orange"],
     dimensions: { length: 12, breadth: 9, height: 6 },

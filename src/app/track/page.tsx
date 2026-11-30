@@ -8,7 +8,7 @@ export default function TrackPage() {
   }
   return (
     <div className="container section narrow">
-      <h1>Track your order</h1>
+      <h1 className="display display-sm">Track your <em>order</em></h1>
       <p className="muted">Enter the order ID from your confirmation (it looks like MP20261129-AB12CD).</p>
       <form action={go} className="form row">
         <input name="orderId" required placeholder="Order ID" />

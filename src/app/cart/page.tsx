@@ -15,7 +15,7 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="container section center">
-        <h1>Your cart is empty</h1>
+        <h1 className="display display-sm">Cart is <em>empty</em></h1>
         <p className="muted">Find something worth printing.</p>
         <Link href="/#shop" className="btn btn-primary">Browse products</Link>
       </div>
@@ -26,7 +26,7 @@ export default function CartPage() {
 
   return (
     <div className="container section">
-      <h1>Cart</h1>
+      <h1 className="display display-sm">Your <em>cart</em></h1>
       <div className="cart-grid">
         <ul className="cart-list">
           {items.map((i) => {

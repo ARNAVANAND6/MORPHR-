@@ -45,7 +45,7 @@ export default async function OrderPage({
           <p>Your payment was received and your order is in the print queue.</p>
         </div>
       )}
-      <h2>Order {order.id}</h2>
+      <h2 className="display display-sm">Order <em>{order.id}</em></h2>
       <p>
         Status: <span className="pill">{STATUS_LABEL[order.status] ?? order.status}</span>
       </p>
