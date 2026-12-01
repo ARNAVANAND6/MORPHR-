@@ -19,6 +19,7 @@ function NavLinks() {
           {c}
         </Link>
       ))}
+      <Link href="/kits" className={path.startsWith("/kits") ? "on" : ""}>Free kits</Link>
       <Link href="/track" className={path === "/track" ? "on" : ""}>Track order</Link>
     </nav>
   );
