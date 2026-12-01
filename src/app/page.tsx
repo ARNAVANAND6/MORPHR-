@@ -3,6 +3,8 @@ import { products, categories, getProduct } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductArt } from "@/components/ProductArt";
 import { formatINR } from "@/lib/format";
+import { kits } from "@/lib/kits";
+import { KitCard } from "@/components/KitCard";
 
 export default async function Home({
   searchParams,
@@ -65,6 +67,18 @@ export default async function Home({
         <div className="grid">
           {list.map((p) => (
             <ProductCard key={p.slug} product={p} />
+          ))}
+        </div>
+      </section>
+
+      <section className="container section">
+        <div className="section-head">
+          <h2 className="display display-sm">Card <em>kits</em></h2>
+          <Link href="/kits" className="details-link">See all {kits.length} ↗</Link>
+        </div>
+        <div className="grid">
+          {kits.slice(0, 4).map((k) => (
+            <KitCard key={k.slug} kit={k} />
           ))}
         </div>
       </section>

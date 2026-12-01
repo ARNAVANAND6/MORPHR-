@@ -257,3 +257,14 @@ code { background: var(--paper-2); border: 1.5px solid var(--ink); padding: 1px 
   .logo-badge { font-size: 1.5rem; }
 }
 @media (max-width: 420px) { .buy-buttons { grid-template-columns: 1fr; } }
+
+/* Free kit cards gallery (MakerWorld designs, shown but not sold) */
+.kit-img { aspect-ratio: 1; overflow: hidden; background: var(--paper-2); }
+.kit-img img { width: 100%; height: 100%; object-fit: cover; }
+.sticker-free { background: var(--mint); }
+.kit-by { margin: -4px 0 10px; color: var(--muted); font-weight: 700; font-size: .9rem; }
+.kit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.kit-chips span { border: 1.5px solid var(--ink); background: var(--paper); padding: 1px 8px; font-size: .75rem; font-weight: 800; }
+.kit-hero { border: var(--line); box-shadow: var(--shadow); background: var(--paper-2); aspect-ratio: 1; overflow: hidden; margin-bottom: 8px; }
+.kit-hero img { width: 100%; height: 100%; object-fit: cover; }
+.kit-cta { margin-top: 22px; max-width: 360px; }
