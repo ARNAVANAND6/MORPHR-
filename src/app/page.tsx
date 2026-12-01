@@ -73,7 +73,7 @@ export default async function Home({
 
       <section className="container section">
         <div className="section-head">
-          <h2 className="display display-sm">Free <em>kit cards</em></h2>
+          <h2 className="display display-sm">Card <em>kits</em></h2>
           <Link href="/kits" className="details-link">See all {kits.length} ↗</Link>
         </div>
         <div className="grid">

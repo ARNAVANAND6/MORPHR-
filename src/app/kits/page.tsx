@@ -2,7 +2,7 @@ import Link from "next/link";
 import { kits, kitGroups } from "@/lib/kits";
 import { KitCard } from "@/components/KitCard";
 
-export const metadata = { title: "Free kit cards | MORPHR" };
+export const metadata = { title: "Card kits | MORPHR" };
 
 export default async function KitsPage({
   searchParams,
@@ -17,10 +17,10 @@ export default async function KitsPage({
       <section className="container section">
         <p className="kicker">Free to download</p>
         <h1 className="display">
-          Kit cards <em>we love.</em>
+          Card kits <em>we love.</em>
         </h1>
         <p className="lead">
-          {kits.length} print-and-snap kit cards from talented MakerWorld designers. They&apos;re free to
+          {kits.length} print-and-snap card kits from talented MakerWorld designers. They&apos;re free to
           download and print yourself: tap any kit for its details and a link to the designer&apos;s page.
         </p>
         <p className="muted small">

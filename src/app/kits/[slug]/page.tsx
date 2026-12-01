@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const k = getKit(slug);
-  return { title: k ? `${k.name} (free kit card) | MORPHR` : "Not found" };
+  return { title: k ? `${k.name} (card kit) | MORPHR` : "Not found" };
 }
 
 export default async function KitPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -24,7 +24,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
     <>
       <div className="container section">
         <p className="kicker center-text">
-          <Link href="/kits" className="details-link">← All free kits</Link>
+          <Link href="/kits" className="details-link">← All card kits</Link>
         </p>
         <div className="pdp">
           <div className="pdp-art">
