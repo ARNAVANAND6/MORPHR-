@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getKit, kits } from "@/lib/kits";
+import { getKit, kitPrice, kits } from "@/lib/kits";
+import { formatINR } from "@/lib/format";
 import { KitCard } from "@/components/KitCard";
 import { SplitTitle } from "@/components/Title";
 
@@ -37,10 +38,11 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
             <span className="card-cat">{kit.group}</span>
             <SplitTitle text={kit.name} />
             <p className="kit-by"><strong>{kit.designer}</strong></p>
+            <div className="pdp-price">
+              <strong>{formatINR(kitPrice(kit))}</strong>
+            </div>
             <p className="lead">{kit.description}</p>
             <dl className="specs">
-              <div><dt>Print time</dt><dd>~{kit.printTimeHours} hours</dd></div>
-              <div><dt>Filament</dt><dd>~{kit.filamentGrams} g</dd></div>
               <div><dt>Colours</dt><dd>{kit.colours}</dd></div>
               <div><dt>Licence</dt><dd>{kit.license}</dd></div>
             </dl>
@@ -50,8 +52,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
               </a>
             </div>
             <p className="muted small" style={{ marginTop: 14 }}>
-              Print time and filament are MakerWorld&apos;s estimates for the designer&apos;s default profile.
-              This design belongs to {kit.designer}; MORPHR doesn&apos;t sell prints of it.
+              Design: {kit.designer} on MakerWorld.
             </p>
           </div>
         </div>

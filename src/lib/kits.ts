@@ -2,7 +2,8 @@
  * Free kit cards from the MakerWorld "sell" collection.
  *
  * These are NOT store products. Every model is free to download on MakerWorld, and none of
- * their licences allows selling prints, so the store only shows them as a gallery and links
+ * their licences allows selling prints. The store shows a display price (₹4 per gram of filament,
+ * see kitPrice) but no cart, and links
  * each one back to its designer's page. Photos are loaded from MakerWorld and credited to the
  * designer. To sell one, get a commercial licence from its designer first, then add it to
  * src/lib/products.ts as a normal product.
@@ -595,3 +596,11 @@ export function getKit(slug: string): Kit | undefined {
   return kits.find((k) => k.slug === slug);
 }
 
+
+/** Price per gram of filament (INR). */
+export const PRICE_PER_GRAM = 4;
+
+/** Display price in INR: filament weight × ₹4/g, rounded to whole rupees. */
+export function kitPrice(kit: Kit): number {
+  return Math.round(kit.filamentGrams * PRICE_PER_GRAM);
+}
