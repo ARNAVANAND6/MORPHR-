@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { itemKey, useCart } from "@/components/CartProvider";
 import { formatINR } from "@/lib/format";
+import { productHref } from "@/lib/products";
 
 const FREE_SHIPPING = 999;
 const FLAT_FEE = 79;
@@ -35,7 +36,7 @@ export default function CartPage() {
               <li key={key} className="cart-row">
                 <Image src={i.image} alt={i.name} width={80} height={80} />
                 <div className="grow">
-                  <Link href={`/products/${i.slug}`}><strong>{i.name}</strong></Link>
+                  <Link href={productHref(i.slug)}><strong>{i.name}</strong></Link>
                   <div className="muted small">{i.material} · {i.color}</div>
                   <button className="link" onClick={() => remove(key)}>Remove</button>
                 </div>

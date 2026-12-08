@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getKit, kitPrice, kits } from "@/lib/kits";
+import { getKit, kitPrice, kitProduct, kits } from "@/lib/kits";
+import { AddToCart } from "@/components/AddToCart";
 import { formatINR } from "@/lib/format";
 import { KitCard } from "@/components/KitCard";
 import { SplitTitle } from "@/components/Title";
@@ -46,13 +47,13 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
               <div><dt>Colours</dt><dd>{kit.colours}</dd></div>
               <div><dt>Licence</dt><dd>{kit.license}</dd></div>
             </dl>
-            <div className="kit-cta">
-              <a href={kit.url} target="_blank" rel="noopener noreferrer" className="btn btn-yellow btn-block">
-                Get it on MakerWorld ↗
-              </a>
-            </div>
+            <p className="muted small">Inclusive of GST. Shipping calculated at checkout.</p>
+            <AddToCart product={kitProduct(kit)} detailsHref={null} />
             <p className="muted small" style={{ marginTop: 14 }}>
-              Design: {kit.designer} on MakerWorld.
+              Design: {kit.designer} ·{" "}
+              <a href={kit.url} target="_blank" rel="noopener noreferrer" className="details-link">
+                view on MakerWorld
+              </a>
             </p>
           </div>
         </div>

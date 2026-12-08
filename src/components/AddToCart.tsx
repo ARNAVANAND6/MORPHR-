@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Product } from "@/lib/products";
+import { buyNowLabel, type Product } from "@/lib/products";
 import { useCart } from "./CartProvider";
 
-export function AddToCart({ product }: { product: Product }) {
+export function AddToCart({ product, detailsHref = "#details" }: { product: Product; detailsHref?: string | null }) {
   const { add } = useCart();
   const router = useRouter();
   const [color, setColor] = useState(product.colors[0]);
@@ -20,6 +20,7 @@ export function AddToCart({ product }: { product: Product }) {
 
   return (
     <div className="buy-box">
+      {product.colors.length > 1 && (
       <div>
         <div className="opt-label">Choose your colour</div>
         <div className="options">
@@ -30,6 +31,7 @@ export function AddToCart({ product }: { product: Product }) {
           ))}
         </div>
       </div>
+      )}
       {product.materials.length > 1 && (
         <div>
           <div className="opt-label">Material</div>
@@ -52,7 +54,7 @@ export function AddToCart({ product }: { product: Product }) {
       </div>
       <div className="buy-buttons">
         <button className="btn btn-yellow" onClick={() => add(item, qty)}>
-          Add to cart <span aria-hidden>↗</span>
+          Save a Spot for Me <span aria-hidden>↗</span>
         </button>
         <button
           className="btn btn-blue"
@@ -61,10 +63,10 @@ export function AddToCart({ product }: { product: Product }) {
             router.push("/checkout");
           }}
         >
-          Buy now <span aria-hidden>↗</span>
+          {buyNowLabel(product)} <span aria-hidden>↗</span>
         </button>
       </div>
-      <a href="#details" className="details-link">Full product details</a>
+      {detailsHref && <a href={detailsHref} className="details-link">Full product details</a>}
     </div>
   );
 }

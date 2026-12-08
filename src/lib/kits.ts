@@ -1,15 +1,16 @@
 /**
- * Free kit cards from the MakerWorld "sell" collection.
+ * Card kits from the MakerWorld "sell" collection, sold as printed kits at ₹4 per gram of filament.
  *
- * These are NOT store products. Every model is free to download on MakerWorld, and none of
- * their licences allows selling prints. The store shows a display price (₹4 per gram of filament,
- * see kitPrice) but no cart, and links
- * each one back to its designer's page. Photos are loaded from MakerWorld and credited to the
- * designer. To sell one, get a commercial licence from its designer first, then add it to
- * src/lib/products.ts as a normal product.
+ * LICENCE WARNING: as of Dec 2026 none of these models' MakerWorld licences allows selling prints
+ * (Standard Digital File, MakerWorld Exclusive, Community Use and CC BY-NC-SA all forbid it).
+ * Get a commercial licence or written permission from each designer before selling on the live site.
  *
- * Print time and filament are MakerWorld's estimates for the designer's default print profile.
+ * Each kit is turned into a store Product by kitProduct(), so cart pricing, Razorpay and Shiprocket
+ * all run through the same server-side code as the rest of the catalog. Cart slugs are "kit-<slug>".
+ * Filament grams are MakerWorld's estimate for the designer's default print profile.
  */
+import type { Product } from "./products";
+
 export type KitGroup = "Aircraft" | "Military" | "Cars & Trucks" | "Sci-fi & Fun";
 
 export interface Kit {
@@ -603,4 +604,36 @@ export const PRICE_PER_GRAM = 4;
 /** Display price in INR: filament weight × ₹4/g, rounded to whole rupees. */
 export function kitPrice(kit: Kit): number {
   return Math.round(kit.filamentGrams * PRICE_PER_GRAM);
+}
+
+/** Cart/catalog slug for a kit (prefixed so it can never collide with a regular product). */
+export const kitCartSlug = (kit: Kit) => `kit-${kit.slug}`;
+
+/** The kit as a store Product, priced and sized on the server for checkout and shipping. */
+export function kitProduct(kit: Kit): Product {
+  const grams = kit.filamentGrams;
+  return {
+    slug: kitCartSlug(kit),
+    sku: `MK-${String(kits.indexOf(kit) + 1).padStart(3, "0")}`,
+    name: kit.name,
+    category: "Card Kits",
+    description: kit.description,
+    price: kitPrice(kit),
+    tagline: kit.designer,
+    materials: ["PLA"],
+    colors: ["As shown"],
+    // Flat kit card in a padded mailer; taller box for the bigger multi-plate builds.
+    dimensions: { length: 26, breadth: 20, height: Math.min(30, 4 + Math.ceil(grams / 60)) },
+    weightKg: Math.round((grams / 1000 + 0.15) * 100) / 100,
+    printTimeHours: kit.printTimeHours,
+    image: kit.image,
+    inStock: true,
+  };
+}
+
+/** Looks up a kit by its cart slug ("kit-<slug>"). */
+export function getKitProduct(cartSlug: string): Product | undefined {
+  if (!cartSlug.startsWith("kit-")) return undefined;
+  const kit = getKit(cartSlug.slice(4));
+  return kit ? kitProduct(kit) : undefined;
 }

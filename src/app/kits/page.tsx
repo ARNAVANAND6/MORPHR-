@@ -21,10 +21,10 @@ export default async function KitsPage({
         </h1>
         <p className="lead">
           {kits.length} print-and-snap card kits from talented MakerWorld designers. Tap any kit
-          for its details and a link to the designer&apos;s page.
+          to order it printed.
         </p>
         <p className="muted small">
-          These designs belong to their creators and aren&apos;t sold here. Photos are by each designer, via MakerWorld.
+          Each kit is printed to order. Designs and photos by their MakerWorld creators.
         </p>
       </section>
 

@@ -4,7 +4,7 @@ export interface Product {
   slug: string;
   sku: string;
   name: string;
-  category: "Figurines" | "Home & Decor" | "Desk & Tech" | "Miniatures" | "Custom";
+  category: "Figurines" | "Home & Decor" | "Desk & Tech" | "Miniatures" | "Custom" | "Card Kits";
   description: string;
   /** Price in INR (rupees, GST inclusive) */
   price: number;
@@ -177,3 +177,13 @@ export function getProduct(slug: string): Product | undefined {
 }
 
 export const categories = Array.from(new Set(products.map((p) => p.category)));
+
+/** Label for the buy-now button: desk pieces get the desk line, everything else goes home. */
+export function buyNowLabel(p: Pick<Product, "category">): string {
+  return p.category === "Desk & Tech" ? "Upgrade My Desk Now" : "Take Me Home Now";
+}
+
+/** Where a cart line links back to: card kits live under /kits, everything else under /products. */
+export function productHref(slug: string): string {
+  return slug.startsWith("kit-") ? `/kits/${slug.slice(4)}` : `/products/${slug}`;
+}
