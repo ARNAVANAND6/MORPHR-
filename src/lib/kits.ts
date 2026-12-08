@@ -601,9 +601,10 @@ export function getKit(slug: string): Kit | undefined {
 /** Price per gram of filament (INR). */
 export const PRICE_PER_GRAM = 4;
 
-/** Display price in INR: filament weight × ₹4/g, rounded to whole rupees. */
+/** Price in INR: filament weight × ₹4/g, then rounded up to the next price ending in 9 (412 → 419). */
 export function kitPrice(kit: Kit): number {
-  return Math.round(kit.filamentGrams * PRICE_PER_GRAM);
+  const raw = Math.round(kit.filamentGrams * PRICE_PER_GRAM);
+  return Math.ceil((raw + 1) / 10) * 10 - 1;
 }
 
 /** Cart/catalog slug for a kit (prefixed so it can never collide with a regular product). */
