@@ -36,11 +36,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
           <div className="pdp-info">
             <span className="card-cat">{kit.group}</span>
             <SplitTitle text={kit.name} />
-            <p className="kit-by">Designed by <strong>{kit.designer}</strong></p>
-            <div className="pdp-price">
-              <strong>Free</strong>
-              <span className="sticker sticker-inline sticker-free">Download</span>
-            </div>
+            <p className="kit-by"><strong>{kit.designer}</strong></p>
             <p className="lead">{kit.description}</p>
             <dl className="specs">
               <div><dt>Print time</dt><dd>~{kit.printTimeHours} hours</dd></div>
@@ -50,7 +46,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
             </dl>
             <div className="kit-cta">
               <a href={kit.url} target="_blank" rel="noopener noreferrer" className="btn btn-yellow btn-block">
-                Get it free on MakerWorld ↗
+                Get it on MakerWorld ↗
               </a>
             </div>
             <p className="muted small" style={{ marginTop: 14 }}>

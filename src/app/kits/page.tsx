@@ -15,13 +15,13 @@ export default async function KitsPage({
   return (
     <>
       <section className="container section">
-        <p className="kicker">Free to download</p>
+        <p className="kicker">From MakerWorld</p>
         <h1 className="display">
           Card kits <em>we love.</em>
         </h1>
         <p className="lead">
-          {kits.length} print-and-snap card kits from talented MakerWorld designers. They&apos;re free to
-          download and print yourself: tap any kit for its details and a link to the designer&apos;s page.
+          {kits.length} print-and-snap card kits from talented MakerWorld designers. Tap any kit
+          for its details and a link to the designer&apos;s page.
         </p>
         <p className="muted small">
           These designs belong to their creators and aren&apos;t sold here. Photos are by each designer, via MakerWorld.
