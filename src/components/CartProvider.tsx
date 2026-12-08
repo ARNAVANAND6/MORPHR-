@@ -1,6 +1,21 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { getProduct } from "@/lib/products";
+import { getKitProduct } from "@/lib/kits";
+
+/** Current catalog price for a cart slug, or undefined if it's no longer sold. */
+function currentPrice(slug: string): number | undefined {
+  return (getProduct(slug) ?? getKitProduct(slug))?.price;
+}
+
+/** Re-prices saved cart lines from the catalog so the cart always matches what checkout charges. */
+function refreshPrices(items: CartItem[]): CartItem[] {
+  return items.flatMap((i) => {
+    const price = currentPrice(i.slug);
+    return price === undefined ? [] : [{ ...i, price }];
+  });
+}
 
 export interface CartItem {
   slug: string;
@@ -40,7 +55,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setItems(JSON.parse(raw));
+      if (raw) setItems(refreshPrices(JSON.parse(raw)));
     } catch {}
     setReady(true);
   }, []);
@@ -55,7 +70,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const existing = prev.find((p) => itemKey(p) === key);
       if (existing) {
         return prev.map((p) =>
-          itemKey(p) === key ? { ...p, quantity: Math.min(20, p.quantity + qty) } : p,
+          itemKey(p) === key ? { ...p, price: item.price, quantity: Math.min(20, p.quantity + qty) } : p,
         );
       }
       return [...prev, { ...item, quantity: qty }];
