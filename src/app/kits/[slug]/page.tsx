@@ -38,7 +38,6 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
           <div className="pdp-info">
             <span className="card-cat">{kit.group}</span>
             <SplitTitle text={kit.name} />
-            <p className="kit-by"><strong>{kit.designer}</strong></p>
             <div className="pdp-price">
               <strong>{formatINR(kitPrice(kit))}</strong>
             </div>
