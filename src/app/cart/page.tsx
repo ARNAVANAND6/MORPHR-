@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { itemKey, useCart } from "@/components/CartProvider";
 import { formatINR } from "@/lib/format";
+import { productHref } from "@/lib/products";
 
 const FREE_SHIPPING = 999;
 const FLAT_FEE = 79;
@@ -35,19 +36,28 @@ export default function CartPage() {
               <li key={key} className="cart-row">
                 <Image src={i.image} alt={i.name} width={80} height={80} />
                 <div className="grow">
-                  <Link href={`/products/${i.slug}`}><strong>{i.name}</strong></Link>
+                  <Link href={productHref(i.slug)}><strong>{i.name}</strong></Link>
                   <div className="muted small">{i.material} · {i.color}</div>
                   <button className="link" onClick={() => remove(key)}>Remove</button>
                 </div>
-                <input
-                  type="number"
-                  min={1}
-                  max={20}
-                  value={i.quantity}
-                  onChange={(e) => setQuantity(key, Number(e.target.value) || 1)}
-                  className="qty"
-                  aria-label={`Quantity of ${i.name}`}
-                />
+                <div className="stepper" aria-label={`Quantity of ${i.name}`}>
+                  {i.quantity <= 1 ? (
+                    <button type="button" onClick={() => remove(key)} aria-label="Remove" title="Remove">
+                      🗑
+                    </button>
+                  ) : (
+                    <button type="button" onClick={() => setQuantity(key, i.quantity - 1)} aria-label="Decrease">−</button>
+                  )}
+                  <span>{i.quantity}</span>
+                  <button
+                    type="button"
+                    onClick={() => setQuantity(key, i.quantity + 1)}
+                    disabled={i.quantity >= 20}
+                    aria-label="Increase"
+                  >
+                    +
+                  </button>
+                </div>
                 <strong className="line-total">{formatINR(i.price * i.quantity)}</strong>
               </li>
             );

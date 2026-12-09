@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categories } from "@/lib/products";
+import { kitGroups } from "@/lib/kits";
 import { Ticker } from "./Ticker";
 
 export function Footer() {
@@ -17,8 +17,9 @@ export function Footer() {
         </div>
         <div>
           <h4>Shop</h4>
-          {categories.map((c) => (
-            <Link key={c} href={`/?category=${encodeURIComponent(c)}#shop`}>{c}</Link>
+          <Link href="/#shop">All card kits</Link>
+          {kitGroups.map((g) => (
+            <Link key={g} href={`/?group=${encodeURIComponent(g)}#shop`}>{g}</Link>
           ))}
         </div>
         <div>

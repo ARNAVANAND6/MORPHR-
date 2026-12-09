@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { products, categories, getProduct } from "@/lib/products";
-import { ProductCard } from "@/components/ProductCard";
+import { kitGroups, kits } from "@/lib/kits";
+import { getProduct } from "@/lib/products";
 import { ProductArt } from "@/components/ProductArt";
+import { KitCard } from "@/components/KitCard";
 import { formatINR } from "@/lib/format";
 
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ group?: string }>;
 }) {
-  const { category } = await searchParams;
-  const list = category ? products.filter((p) => p.category === category) : products;
+  const { group } = await searchParams;
+  const list = group ? kits.filter((k) => k.group === group) : kits;
   const hero = getProduct("articulated-dragon")!;
 
   return (
@@ -28,8 +29,8 @@ export default async function Home({
               <em>Made weird.</em>
             </h1>
             <p className="lead">
-              Figurines, planters, desk gear and custom lithophanes, printed in PLA, PETG, TPU and 8K
-              resin, then shipped anywhere in India.
+              Articulated creatures and printed card kits of fighter jets, tanks, rally cars and sci-fi
+              legends, made to order and shipped anywhere in India.
             </p>
             <div className="hero-price">
               <span>{hero.name}</span>
@@ -47,31 +48,31 @@ export default async function Home({
       <section id="shop" className="container section">
         <div className="section-head">
           <h2 className="display display-sm">
-            {category ? category : "Shop"} <em>{category ? "" : "all"}</em>
+            {group ?? "Card"} <em>kits</em>
           </h2>
           <div className="options">
-            <Link href="/#shop" className={`opt ${!category ? "opt-on" : ""}`}>All</Link>
-            {categories.map((c) => (
+            <Link href="/#shop" className={`opt ${!group ? "opt-on" : ""}`}>All</Link>
+            {kitGroups.map((g) => (
               <Link
-                key={c}
-                href={`/?category=${encodeURIComponent(c)}#shop`}
-                className={`opt ${category === c ? "opt-on" : ""}`}
+                key={g}
+                href={`/?group=${encodeURIComponent(g)}#shop`}
+                className={`opt ${group === g ? "opt-on" : ""}`}
               >
-                {c}
+                {g}
               </Link>
             ))}
           </div>
         </div>
         <div className="grid">
-          {list.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+          {list.map((k) => (
+            <KitCard key={k.slug} kit={k} />
           ))}
         </div>
       </section>
 
       <section className="container section">
         <div className="usp">
-          <div className="usp-card panel-yellow"><span className="usp-num">01</span><h3>Printed to order</h3><p>Most pieces leave our printers in 2–4 business days.</p></div>
+          <div className="usp-card panel-yellow"><span className="usp-num">01</span><h3>Printed to order</h3><p>Most kits leave our printers in 2–4 business days.</p></div>
           <div className="usp-card panel-blue"><span className="usp-num">02</span><h3>Pay your way</h3><p>UPI, cards, netbanking and wallets through Razorpay.</p></div>
           <div className="usp-card panel-red"><span className="usp-num">03</span><h3>Tracked to your door</h3><p>Pan-India delivery with live tracking via Shiprocket.</p></div>
         </div>
