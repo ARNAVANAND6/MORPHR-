@@ -2,11 +2,10 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { getProduct } from "@/lib/products";
-import { getKitProduct } from "@/lib/kits";
 
 /** Current catalog price for a cart slug, or undefined if it's no longer sold. */
 function currentPrice(slug: string): number | undefined {
-  return (getProduct(slug) ?? getKitProduct(slug))?.price;
+  return getProduct(slug)?.price;
 }
 
 /** Re-prices saved cart lines from the catalog so the cart always matches what checkout charges. */

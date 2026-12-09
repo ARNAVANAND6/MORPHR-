@@ -1,5 +1,4 @@
 import { getProduct, type Product } from "./products";
-import { getKitProduct } from "./kits";
 
 export interface CartLineInput {
   slug: string;
@@ -35,7 +34,7 @@ export const MAX_QTY_PER_LINE = 20;
 export function priceCart(input: CartLineInput[]): PricedCart {
   const lines: PricedLine[] = [];
   for (const item of input) {
-    const product = getProduct(item.slug) ?? getKitProduct(item.slug);
+    const product = getProduct(item.slug);
     if (!product) throw new Error(`Unknown product: ${item.slug}`);
     if (!product.inStock) throw new Error(`${product.name} is out of stock`);
     const quantity = Math.floor(item.quantity);

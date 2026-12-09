@@ -1,10 +1,16 @@
+import { getKitProduct } from "./kits";
+
 export type Material = "PLA" | "PETG" | "Resin" | "TPU";
 
+/**
+ * A sellable item as the cart, checkout, Razorpay and Shiprocket see it.
+ * The catalog is the products below plus the card kits in src/lib/kits.ts (see kitProduct()).
+ */
 export interface Product {
   slug: string;
   sku: string;
   name: string;
-  category: "Figurines" | "Home & Decor" | "Desk & Tech" | "Miniatures" | "Custom" | "Card Kits";
+  category: "Figurines" | "Card Kits";
   description: string;
   /** Price in INR (rupees, GST inclusive) */
   price: number;
@@ -43,147 +49,20 @@ export const products: Product[] = [
     inStock: true,
     featured: true,
   },
-  {
-    slug: "low-poly-planter",
-    sku: "LF-PLT-002",
-    name: "Low-Poly Planter",
-    category: "Home & Decor",
-    description:
-      "Geometric planter with a hidden drainage tray. Printed in PETG so it's water-safe. Fits a 10 cm nursery pot.",
-    price: 649,
-    tagline: "Sharp angles for soft leaves.",
-    mrp: 899,
-    materials: ["PETG"],
-    colors: ["Matte White", "Sage Green", "Terracotta"],
-    dimensions: { length: 14, breadth: 14, height: 14 },
-    weightKg: 0.3,
-    printTimeHours: 6,
-    image: "/products/planter.svg",
-    inStock: true,
-    featured: true,
-  },
-  {
-    slug: "headphone-stand",
-    sku: "LF-HPS-003",
-    name: "Wave Headphone Stand",
-    category: "Desk & Tech",
-    description:
-      "Sturdy, weighted-base headphone stand with a cable hook. Holds over-ear headphones up to 500 g.",
-    price: 899,
-    tagline: "Give your cans a throne.",
-    mrp: 1299,
-    materials: ["PLA", "PETG"],
-    colors: ["Charcoal", "Arctic White"],
-    dimensions: { length: 18, breadth: 14, height: 28 },
-    weightKg: 0.45,
-    printTimeHours: 11,
-    image: "/products/headphone-stand.svg",
-    inStock: true,
-  },
-  {
-    slug: "knight-miniature-set",
-    sku: "LF-MIN-004",
-    name: "Knight Miniatures (Set of 5)",
-    category: "Miniatures",
-    description:
-      "28 mm tabletop-scale knights printed in high-detail 8K resin. Unpainted and primed grey, ready for your brushes.",
-    price: 1499,
-    tagline: "Your next campaign starts here.",
-    mrp: 1999,
-    materials: ["Resin"],
-    colors: ["Primer Grey"],
-    dimensions: { length: 12, breadth: 10, height: 6 },
-    weightKg: 0.15,
-    printTimeHours: 5,
-    image: "/products/knights.svg",
-    inStock: true,
-    featured: true,
-  },
-  {
-    slug: "lithophane-lamp",
-    sku: "LF-LTH-005",
-    name: "Custom Lithophane Lamp",
-    category: "Custom",
-    description:
-      "Send us a photo and we'll print it as a lithophane cylinder lamp with a warm LED base. Your photo appears when lit.",
-    price: 1999,
-    tagline: "Your photo, hidden until the light hits it.",
-    mrp: 2799,
-    materials: ["PLA"],
-    colors: ["Natural White"],
-    dimensions: { length: 15, breadth: 15, height: 22 },
-    weightKg: 0.5,
-    printTimeHours: 14,
-    image: "/products/lamp.svg",
-    inStock: true,
-  },
-  {
-    slug: "cable-organizer",
-    sku: "LF-CBL-006",
-    name: "Flexi Cable Clips (Pack of 10)",
-    category: "Desk & Tech",
-    description:
-      "Grippy TPU cable clips with adhesive backs. Tame the charger spaghetti behind your desk.",
-    price: 299,
-    tagline: "Cable chaos, handled.",
-    materials: ["TPU"],
-    colors: ["Black", "Neon Mix"],
-    dimensions: { length: 10, breadth: 8, height: 3 },
-    weightKg: 0.08,
-    printTimeHours: 2,
-    image: "/products/clips.svg",
-    inStock: true,
-  },
-  {
-    slug: "moon-desk-lamp",
-    sku: "LF-MON-007",
-    name: "Moon Lamp (12 cm)",
-    category: "Home & Decor",
-    description:
-      "Textured moon surface printed from NASA elevation data, with a USB rechargeable touch LED.",
-    price: 1199,
-    tagline: "The moon, scaled down to your desk.",
-    mrp: 1599,
-    materials: ["PLA"],
-    colors: ["Lunar White"],
-    dimensions: { length: 15, breadth: 15, height: 15 },
-    weightKg: 0.35,
-    printTimeHours: 12,
-    image: "/products/moon.svg",
-    inStock: false,
-  },
-  {
-    slug: "phone-stand",
-    sku: "LF-PHS-008",
-    name: "Adjustable Phone Stand",
-    category: "Desk & Tech",
-    description:
-      "Tilt-adjustable stand for phones and small tablets, with a slot for the charging cable.",
-    price: 399,
-    tagline: "Hands-free, any angle.",
-    mrp: 599,
-    materials: ["PLA", "PETG"],
-    colors: ["Space Grey", "Ocean Blue", "Orange"],
-    dimensions: { length: 12, breadth: 9, height: 6 },
-    weightKg: 0.12,
-    printTimeHours: 3,
-    image: "/products/phone-stand.svg",
-    inStock: true,
-  },
+
 ];
 
+/** Looks up anything sellable by its cart slug. Server pricing uses this as the source of truth. */
 export function getProduct(slug: string): Product | undefined {
-  return products.find((p) => p.slug === slug);
+  return products.find((p) => p.slug === slug) ?? getKitProduct(slug);
 }
 
-export const categories = Array.from(new Set(products.map((p) => p.category)));
-
-/** Label for the buy-now button: desk pieces get the desk line, everything else goes home. */
-export function buyNowLabel(p: Pick<Product, "category">): string {
-  return p.category === "Desk & Tech" ? "Upgrade My Desk Now" : "Take Me Home Now";
+/** Label for the buy-now button. */
+export function buyNowLabel(_p: Pick<Product, "category">): string {
+  return "Take Me Home Now";
 }
 
-/** Where a cart line links back to: card kits live under /kits, everything else under /products. */
+/** Where a cart line links back to. */
 export function productHref(slug: string): string {
   return slug.startsWith("kit-") ? `/kits/${slug.slice(4)}` : `/products/${slug}`;
 }

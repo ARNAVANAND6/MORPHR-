@@ -4,22 +4,21 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { useCart } from "./CartProvider";
-import { categories } from "@/lib/products";
+import { kitGroups } from "@/lib/kits";
 
 function NavLinks() {
   const path = usePathname();
   const params = useSearchParams();
-  const active = path === "/" ? params.get("category") : null;
+  const active = path === "/" ? params.get("group") : null;
   return (
     <nav className="nav" aria-label="Main">
       <Link href="/" className={path === "/" && !active ? "on" : ""}>Home</Link>
       <Link href="/#shop">Shop all</Link>
-      {categories.map((c) => (
-        <Link key={c} href={`/?category=${encodeURIComponent(c)}#shop`} className={active === c ? "on" : ""}>
-          {c}
+      {kitGroups.map((g) => (
+        <Link key={g} href={`/?group=${encodeURIComponent(g)}#shop`} className={active === g ? "on" : ""}>
+          {g}
         </Link>
       ))}
-      <Link href="/kits" className={path.startsWith("/kits") ? "on" : ""}>Card kits</Link>
       <Link href="/track" className={path === "/track" ? "on" : ""}>Track order</Link>
     </nav>
   );
