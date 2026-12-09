@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getKit, kitPrice, kitProduct, kits } from "@/lib/kits";
+import { getKit, kitDisplayGrams, kitPrice, kitProduct, kits } from "@/lib/kits";
 import { AddToCart } from "@/components/AddToCart";
 import { formatINR } from "@/lib/format";
 import { KitCard } from "@/components/KitCard";
@@ -44,6 +44,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
             </div>
             <p className="lead">{kit.description}</p>
             <dl className="specs">
+              <div><dt>Weight</dt><dd>{kitDisplayGrams(kit)} g</dd></div>
               <div><dt>Colours</dt><dd>{kit.colours}</dd></div>
               <div><dt>Licence</dt><dd>{kit.license}</dd></div>
             </dl>

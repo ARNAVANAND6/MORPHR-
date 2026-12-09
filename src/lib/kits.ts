@@ -607,6 +607,11 @@ export function kitPrice(kit: Kit): number {
   return Math.ceil((raw + 1) / 10) * 10 - 1;
 }
 
+/** Filament weight for display, rounded to the nearest 10 g (minimum 10 g). Price uses the exact grams. */
+export function kitDisplayGrams(kit: Kit): number {
+  return Math.max(10, Math.round(kit.filamentGrams / 10) * 10);
+}
+
 /** Cart/catalog slug for a kit (prefixed so it can never collide with a regular product). */
 export const kitCartSlug = (kit: Kit) => `kit-${kit.slug}`;
 
