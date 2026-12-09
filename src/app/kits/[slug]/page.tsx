@@ -33,7 +33,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
             <div className="kit-hero">
               <img src={kit.image} alt={kit.name} referrerPolicy="no-referrer" />
             </div>
-            <p className="muted small">Photo: {kit.designer} on MakerWorld</p>
+            <p className="muted small">Photo: {kit.designer}</p>
           </div>
           <div className="pdp-info">
             <span className="card-cat">{kit.group}</span>
@@ -50,10 +50,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
             <p className="muted small">Inclusive of GST. Shipping calculated at checkout.</p>
             <AddToCart product={kitProduct(kit)} detailsHref={null} />
             <p className="muted small" style={{ marginTop: 14 }}>
-              Design: {kit.designer} ·{" "}
-              <a href={kit.url} target="_blank" rel="noopener noreferrer" className="details-link">
-                view on MakerWorld
-              </a>
+              Design: {kit.designer}
             </p>
           </div>
         </div>
