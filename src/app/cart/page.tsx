@@ -40,15 +40,24 @@ export default function CartPage() {
                   <div className="muted small">{i.material} · {i.color}</div>
                   <button className="link" onClick={() => remove(key)}>Remove</button>
                 </div>
-                <input
-                  type="number"
-                  min={1}
-                  max={20}
-                  value={i.quantity}
-                  onChange={(e) => setQuantity(key, Number(e.target.value) || 1)}
-                  className="qty"
-                  aria-label={`Quantity of ${i.name}`}
-                />
+                <div className="stepper" aria-label={`Quantity of ${i.name}`}>
+                  {i.quantity <= 1 ? (
+                    <button type="button" onClick={() => remove(key)} aria-label="Remove" title="Remove">
+                      🗑
+                    </button>
+                  ) : (
+                    <button type="button" onClick={() => setQuantity(key, i.quantity - 1)} aria-label="Decrease">−</button>
+                  )}
+                  <span>{i.quantity}</span>
+                  <button
+                    type="button"
+                    onClick={() => setQuantity(key, i.quantity + 1)}
+                    disabled={i.quantity >= 20}
+                    aria-label="Increase"
+                  >
+                    +
+                  </button>
+                </div>
                 <strong className="line-total">{formatINR(i.price * i.quantity)}</strong>
               </li>
             );
