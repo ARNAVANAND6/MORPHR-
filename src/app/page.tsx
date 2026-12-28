@@ -1,9 +1,6 @@
 import Link from "next/link";
 import { kitGroups, kits } from "@/lib/kits";
-import { getProduct } from "@/lib/products";
-import { ProductArt } from "@/components/ProductArt";
 import { KitCard } from "@/components/KitCard";
-import { formatINR } from "@/lib/format";
 
 export default async function Home({
   searchParams,
@@ -12,15 +9,15 @@ export default async function Home({
 }) {
   const { group } = await searchParams;
   const list = group ? kits.filter((k) => k.group === group) : kits;
-  const hero = getProduct("articulated-dragon")!;
 
   return (
     <>
       <section className="container section">
         <div className="hero-box">
           <div className="hero-art">
-            <ProductArt product={hero} size={560} priority />
-            <span className="burst">NEW!</span>
+            <div className="art panel-blue">
+              <span className="art-stripe" aria-hidden />
+            </div>
           </div>
           <div className="hero-copy">
             <p className="kicker">Fresh off the print bed</p>
@@ -32,13 +29,8 @@ export default async function Home({
               Articulated creatures and printed card kits of fighter jets, tanks, rally cars and sci-fi
               legends, made to order and shipped anywhere in India.
             </p>
-            <div className="hero-price">
-              <span>{hero.name}</span>
-              <strong>{formatINR(hero.price)}</strong>
-              {hero.mrp && <s>{formatINR(hero.mrp)}</s>}
-            </div>
             <div className="buy-buttons">
-              <Link href={`/products/${hero.slug}`} className="btn btn-yellow">Shop the dragon ↗</Link>
+              <Link href="/products/articulated-dragon" className="btn btn-yellow">Shop the dragon ↗</Link>
               <a href="#shop" className="btn btn-blue">Shop all ↗</a>
             </div>
           </div>
