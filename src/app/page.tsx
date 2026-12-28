@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { readKitQuery, type SearchParams } from "@/lib/kit-browse";
 import { KitBrowser } from "@/components/KitBrowser";
 
@@ -27,7 +26,6 @@ export default async function Home({
               legends, made to order and shipped anywhere in India.
             </p>
             <div className="buy-buttons">
-              <Link href="/products/articulated-dragon" className="btn btn-yellow">Shop the dragon ↗</Link>
               <a href="#shop" className="btn btn-blue">Shop all ↗</a>
             </div>
           </div>
