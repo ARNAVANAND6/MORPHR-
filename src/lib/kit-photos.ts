@@ -11,15 +11,6 @@
 import type { Kit } from "./kits";
 
 const extraPhotos: Record<string, string[]> = {
-  "mig-29-fulcrum-plane-kit-card": [
-    "2025-02-01_5092a6f8ecdd8.jpg",
-    "2025-02-01_579c7649f93ec.jpg",
-    "2025-02-01_7ecdf8f20f53c.jpg",
-    "2025-02-01_505624aeb1ef1.jpg",
-    "2025-02-01_cf6fa9c3e8c59.jpg",
-    "2025-02-01_37af430c1a95b.jpg",
-    "2025-02-01_da633e454751c.jpg",
-  ],
   "p51d-mustang-plane-kit-card": [
     "2025-06-12_dc412fef032618.png",
     "2025-06-12_79ff69e638f97.png",
@@ -35,15 +26,15 @@ const extraPhotos: Record<string, string[]> = {
     "0fd865975af19a8b.jpg",
     "6b29151976460042.jpg",
   ],
-  "mini-evo-kit-card": [
-    "d3fdbb0d596b0461.jpg",
-    "b23d2b51227ca227.jpg",
-    "ce5ec045c2aafc01.jpg",
-  ],
   "m2-browning-kit-card": [
     "https://makerworld.bblmw.com/makerworld/model/947265598/USf192f66c67f2a/6scf4g9zin/design/b5e818281599a601.jpg",
     "https://makerworld.bblmw.com/makerworld/model/947265598/USf192f66c67f2a/6scf4g9zin/design/609d06c873770eda.jpg",
     "https://makerworld.bblmw.com/makerworld/model/947265598/USf192f66c67f2a/6scf4g9zin/design/ce0559d4fd38f300.jpg",
+  ],
+  "mini-evo-kit-card": [
+    "d3fdbb0d596b0461.jpg",
+    "b23d2b51227ca227.jpg",
+    "ce5ec045c2aafc01.jpg",
   ],
   "b-29-plane-kit-card": [
     "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/1b7d94d1cf914055.jpg",
@@ -74,10 +65,6 @@ const extraPhotos: Record<string, string[]> = {
     "e2542462daaa9fb9.png",
     "62b5aee74b5583ad.png",
   ],
-  "hc-130-uscg-plane-kit-card": [
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc3cba95c8bdb3a/3g90ncaae7/design/777b4d70003901db.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc3cba95c8bdb3a/3g90ncaae7/design/a364999f40675680.jpg",
-  ],
   "stegosaurus-3d-puzzle-kit-card": [
     "2024-03-12_b113a2d15b779.jpeg",
     "2024-03-12_c325bd6eb1c39.jpeg",
@@ -102,14 +89,6 @@ const extraPhotos: Record<string, string[]> = {
     "a17ebab08fe5bd35.jpg",
     "92d7f2ed9ae607ae.jpg",
     "eca616090fc782d5.jpg",
-  ],
-  "c-130j-fat-albert-plane-kit-card": [
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USb8e314d2c1bb33/d234e3ldcr/design/584c21a66c20c9df.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USb8e314d2c1bb33/d234e3ldcr/design/7040259b0542f603.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USb8e314d2c1bb33/d234e3ldcr/design/7b790b8a45fddc71.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USb8e314d2c1bb33/d234e3ldcr/design/708fb49cdc7af532.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USb8e314d2c1bb33/d234e3ldcr/design/e87bc2080dc3073d.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USb8e314d2c1bb33/d234e3ldcr/design/e9848fd1046d081b.jpg",
   ],
   "transformers-bruticus-set": [
     "f959d8bd499c274f.jpg",
@@ -136,11 +115,6 @@ const extraPhotos: Record<string, string[]> = {
     "https://makerworld.bblmw.com/makerworld/model/1333957998/US2cfe084f1430a1/7naci4ehfy/design/accbd5ee14f1b7be.jpg",
     "https://makerworld.bblmw.com/makerworld/model/1333957998/US2cfe084f1430a1/7naci4ehfy/design/c6dd0a2f558c5435.jpg",
   ],
-  "heavy-transport-series-1-3-lowbed-truck-kit-card": [
-    "2025-05-27_85c7be56e1cc58.png",
-    "2025-05-27_d8f864d506f368.png",
-    "2025-05-27_8d13eda058331.png",
-  ],
   "beta-montecarlo-group-5-inspired-kitcard-1-32": [
     "2449f28b2d88979c.jpg",
     "8bcae7de4f5db876.jpg",
@@ -156,40 +130,12 @@ const extraPhotos: Record<string, string[]> = {
     "https://makerworld.bblmw.com/makerworld/model/1333957998/US7806938dd95ed0/dykgf2bvaq/design/655eeee446e62780.jpg",
     "https://makerworld.bblmw.com/makerworld/model/1333957998/US7806938dd95ed0/dykgf2bvaq/design/293bfb3507ce2003.jpg",
   ],
-  "037-rally-inspired-kit-card-1-32": [
-    "25d1ccbb3a12dc04.jpg",
-    "78a7f5674bdffc00.jpg",
-    "43f29996a26fcdf2.jpg",
-    "9f20efc2819cb571.jpg",
-    "95b46fdaf9ca83cb.jpg",
-    "fd664568e64cef03.jpg",
-    "a49fbc282711b46a.jpg",
-  ],
   "volvo-fh-16-750-truck-kit-card": [
     "6755ef485bdb2107.jpg",
     "f5d3a2b2158cf487.jpg",
   ],
   "sherman-m4a4-kitcard": [
     "2025-08-24_da8115b5dca43.png",
-  ],
-  "halo-warthog-kit-card": [
-    "d97a2d9274ba1dcd.jpg",
-    "c3f796e7ac00f2cc.jpg",
-    "2b7a46193cfdb86e.jpg",
-    "4af0045e57b3d12f.jpg",
-    "b6b38c8231ba163b.jpg",
-  ],
-  "m2a1-half-track-kit-card-1-64-scale": [
-    "2025-05-29_14a34aeba19f8.jpg",
-    "2025-05-29_ea26fd868cf45.jpg",
-    "2025-05-29_e82a2ac44fe1c8.jpg",
-    "2025-05-29_50920deb04638.jpg",
-    "2025-05-29_7da02dd52a6bd8.jpg",
-  ],
-  "x-wing-kit-card": [
-    "2025-08-15_7d28c773309fb.png",
-    "2025-08-15_3ba84b7ce79378.png",
-    "2025-08-15_b968d9402327d8.jpg",
   ],
   "037-inspired-kit-card-1-32-scale": [
     "1ec8982767c9d45e.jpg",
@@ -203,10 +149,6 @@ const extraPhotos: Record<string, string[]> = {
     "d13be9f67265e069.jpg",
     "b334dcb8471cf78a.jpg",
     "744296e93a4982a4.jpg",
-  ],
-  "army-truck-kit-card": [
-    "2025-03-14_bac5c5f2a43cb.jpg",
-    "2025-03-20_616d4405570eb.jpg",
   ],
   "hot-rod-kit-card-no-ams": [
     "17ec12280c15f56c.jpg",
@@ -230,30 +172,6 @@ const extraPhotos: Record<string, string[]> = {
     "2025-02-27_d5e3d666d28de.jpg",
     "2025-02-27_bacb83d95654c.jpg",
     "2025-02-27_fca2c0d920b52.jpg",
-  ],
-  "su-57-felon-plane-kit-card": [
-    "2025-01-01_3c8ba7e353f3a.jpg",
-    "2025-01-01_f13ed676bf996.jpg",
-    "2025-01-01_c99618eb94045.jpg",
-    "2025-01-01_fa842e4137391.jpg",
-    "2025-01-01_03f7671972a5b.jpg",
-    "2025-01-01_540a414d8712f.jpg",
-    "2025-01-01_07bce5451041e.jpg",
-  ],
-  "supermarine-spitfire-plane-kit-card": [
-    "2025-08-03_ba6bd0f75639b8.jpg",
-    "2025-08-03_b56f63bf0395f.jpg",
-    "2025-08-03_74afcf595fe11.jpg",
-    "2025-08-03_1e4153778d256.jpg",
-    "2025-08-03_c64100a14af808.jpg",
-    "2025-08-03_63c69397407f78.jpg",
-  ],
-  "normandy-sr2-kit-card": [
-    "464691b9dd4d4422.jpg",
-    "e91fcb8cca717660.jpg",
-    "0180a4090b2c9698.jpg",
-    "7fb1613c224e3499.jpg",
-    "4efbcebb7eb09063.jpg",
   ],
   "f40-inspired-kit-card-1-32-scale": [
     "https://makerworld.bblmw.com/makerworld/model/2086957173/US10af943b9b4d8c/jr9qvpf8qp/design/c4fa961ddc24303e.jpg",
@@ -786,6 +704,43 @@ const extraPhotos: Record<string, string[]> = {
     "2025-06-12_be017401de29.jpg",
     "2025-06-12_0851542136732.jpg",
     "2025-11-13_051619c5c6c368.jpeg",
+  ],
+  "heavy-transport-series-1-3-lowbed-truck-kit-card": [
+    "2025-05-27_85c7be56e1cc58.png",
+    "2025-05-27_d8f864d506f368.png",
+    "2025-05-27_8d13eda058331.png",
+  ],
+  "037-rally-inspired-kit-card-1-32": [
+    "25d1ccbb3a12dc04.jpg",
+    "78a7f5674bdffc00.jpg",
+    "43f29996a26fcdf2.jpg",
+    "9f20efc2819cb571.jpg",
+    "95b46fdaf9ca83cb.jpg",
+    "fd664568e64cef03.jpg",
+    "a49fbc282711b46a.jpg",
+  ],
+  "m2a1-half-track-kit-card-1-64-scale": [
+    "2025-05-29_14a34aeba19f8.jpg",
+    "2025-05-29_ea26fd868cf45.jpg",
+    "2025-05-29_e82a2ac44fe1c8.jpg",
+    "2025-05-29_50920deb04638.jpg",
+    "2025-05-29_7da02dd52a6bd8.jpg",
+  ],
+  "x-wing-kit-card": [
+    "2025-08-15_7d28c773309fb.png",
+    "2025-08-15_3ba84b7ce79378.png",
+    "2025-08-15_b968d9402327d8.jpg",
+  ],
+  "army-truck-kit-card": [
+    "2025-03-14_bac5c5f2a43cb.jpg",
+    "2025-03-20_616d4405570eb.jpg",
+  ],
+  "normandy-sr2-kit-card": [
+    "464691b9dd4d4422.jpg",
+    "e91fcb8cca717660.jpg",
+    "0180a4090b2c9698.jpg",
+    "7fb1613c224e3499.jpg",
+    "4efbcebb7eb09063.jpg",
   ],
 };
 

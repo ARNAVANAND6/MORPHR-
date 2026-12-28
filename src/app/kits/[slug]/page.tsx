@@ -7,6 +7,7 @@ import { AddToCart } from "@/components/AddToCart";
 import { formatINR } from "@/lib/format";
 import { KitGallery } from "@/components/KitGallery";
 import { KitCard } from "@/components/KitCard";
+import { KitColours } from "@/components/KitColours";
 import { SplitTitle } from "@/components/Title";
 
 export function generateStaticParams() {
@@ -60,7 +61,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
                 </div>
               )}
               <div><dt>Weight</dt><dd>{kitDisplayGrams(kit)} g</dd></div>
-              <div><dt>Colours</dt><dd>{kit.colours}</dd></div>
+              <div><dt>Colours</dt><dd><KitColours colours={kit.colours} /></dd></div>
               <div><dt>Licence</dt><dd>{kit.license}</dd></div>
             </dl>
             <p className="muted small">Inclusive of GST. Shipping calculated at checkout.</p>
