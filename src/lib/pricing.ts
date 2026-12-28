@@ -27,6 +27,11 @@ export interface PricedCart {
 
 export const MAX_QTY_PER_LINE = 20;
 
+/** Cart subtotal in INR from which shipping is free. Server only: reads STORE_FREE_SHIPPING_THRESHOLD. */
+export function freeShippingThreshold(): number {
+  return Number(process.env.STORE_FREE_SHIPPING_THRESHOLD ?? 999);
+}
+
 /**
  * Prices a cart on the server using the catalog as the source of truth.
  * Never trust prices coming from the browser.
@@ -58,7 +63,7 @@ export function priceCart(input: CartLineInput[]): PricedCart {
   if (lines.length === 0) throw new Error("Cart is empty");
 
   const subtotal = lines.reduce((s, l) => s + l.lineTotal, 0);
-  const threshold = Number(process.env.STORE_FREE_SHIPPING_THRESHOLD ?? 999);
+  const threshold = freeShippingThreshold();
   const flat = Number(process.env.STORE_FLAT_SHIPPING_FEE ?? 79);
   const shipping = subtotal >= threshold ? 0 : flat;
 

@@ -90,6 +90,10 @@ public/products/                  Placeholder product art (SVG)
 
 Edit `src/lib/products.ts`. Put photos in `public/products/` and point `image` at them. Set accurate packed `dimensions` (cm) and `weightKg`, since Shiprocket bills on these.
 
+## Changing the offers bar
+
+The moving bar at the top of every page is the list in `src/lib/offers.ts`. Sale messages read `price` and `mrp` from the catalog, and the free shipping message reads `STORE_FREE_SHIPPING_THRESHOLD`, so they match what checkout charges. There are no coupon codes yet.
+
 ## Before going live
 
 - [ ] Replace `src/lib/orders.ts` with a real database (Postgres/Supabase/MongoDB). The JSON file won't persist on serverless hosts like Vercel.
