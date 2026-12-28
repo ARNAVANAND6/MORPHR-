@@ -20,6 +20,17 @@ const extraPhotos: Record<string, string[]> = {
     "2025-06-12_c1bf8056e3ea58.png",
     "2025-06-12_511957606bd938.png",
   ],
+  "bm4-tactical-mini-shotgun-kit-card": [
+    "10665a25635e7c85.jpg",
+    "48cb84ec9e67fee3.jpg",
+    "0fd865975af19a8b.jpg",
+    "6b29151976460042.jpg",
+  ],
+  "m2-browning-kit-card": [
+    "https://makerworld.bblmw.com/makerworld/model/947265598/USf192f66c67f2a/6scf4g9zin/design/b5e818281599a601.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/947265598/USf192f66c67f2a/6scf4g9zin/design/609d06c873770eda.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/947265598/USf192f66c67f2a/6scf4g9zin/design/ce0559d4fd38f300.jpg",
+  ],
   "mini-evo-kit-card": [
     "d3fdbb0d596b0461.jpg",
     "b23d2b51227ca227.jpg",
