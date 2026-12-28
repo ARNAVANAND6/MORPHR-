@@ -53,7 +53,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
                     {size.size ? `Approx. ${size.size}` : size.scale}
                     {size.size && (
                       <span className="spec-note">
-                        {size.axes}, assembled{size.scale && ` · ${size.scale} scale`}
+                        {size.card ? (size.axes ?? "kit card, before assembly") : `${size.axes}, assembled`}{size.scale && ` · ${size.scale} scale`}
                       </span>
                     )}
                   </dd>
