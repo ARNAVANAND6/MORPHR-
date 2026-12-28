@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Ticker } from "@/components/Ticker";
 import { CartToast } from "@/components/CartToast";
+import { getOffers } from "@/lib/offers";
 
 export const metadata: Metadata = {
   title: "MORPHR | 3D Printed Goods, Made in India",
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <CartProvider>
           <a href="#main" className="skip">Skip to content</a>
-          <Header />
+          <Header offers={getOffers()} />
           <Ticker />
           <main id="main">{children}</main>
           <Footer />

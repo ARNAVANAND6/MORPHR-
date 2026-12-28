@@ -51,9 +51,17 @@ code { background: var(--paper-2); border: 1.5px solid var(--ink); padding: 1px 
 /* ---------- Header ---------- */
 .header { background: var(--paper); border-bottom: var(--line); position: sticky; top: 0; z-index: 20; }
 .announce {
-  background: var(--green); color: #fff; display: flex; gap: 14px; justify-content: center; align-items: center;
-  font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; padding: 8px 12px; flex-wrap: wrap;
+  background: var(--green); color: #fff; display: flex; align-items: stretch;
+  font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
 }
+.announce-view { flex: 1; min-width: 0; overflow: hidden; }
+.announce-track { display: flex; width: max-content; min-width: 200%; animation: marquee 45s linear infinite; }
+.announce-group { flex: 1 0 auto; display: flex; justify-content: space-around; margin: 0; padding: 0; list-style: none; }
+.announce-group li { display: flex; align-items: center; gap: 14px; padding: 8px 28px; white-space: nowrap; }
+.announce-track:hover, .announce-track.is-paused { animation-play-state: paused; }
+.announce-track:has(:focus-visible) { animation: none; }
+.announce-toggle { flex: none; width: 40px; display: grid; place-items: center; background: var(--green); color: inherit; border: 0; border-left: 1.5px solid var(--mint); padding: 0; cursor: pointer; }
+.announce :focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
 .announce .spark { color: var(--yellow); }
 .announce-pill { background: var(--mint); color: var(--ink); padding: 2px 8px; border: 1.5px solid var(--ink); }
 .announce-link { text-decoration: underline; text-underline-offset: 3px; }
@@ -85,6 +93,11 @@ code { background: var(--paper-2); border: 1.5px solid var(--ink); padding: 1px 
 .ticker-yellow .ticker-group b { color: var(--red); }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .announce-track { animation: none; min-width: 100%; }
+  .announce-group[aria-hidden], .announce-toggle { display: none; }
+  .announce-view { overflow-x: auto; }
+}
 
 /* ---------- Buttons ---------- */
 .btn {

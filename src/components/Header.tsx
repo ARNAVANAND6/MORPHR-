@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { AnnouncementBar } from "./AnnouncementBar";
 import { useCart } from "./CartProvider";
 import { kitGroups } from "@/lib/kits";
+import type { Offer } from "@/lib/offers";
 
 function NavLinks() {
   const path = usePathname();
@@ -24,16 +26,11 @@ function NavLinks() {
   );
 }
 
-export function Header() {
+export function Header({ offers }: { offers: Offer[] }) {
   const { count, ready } = useCart();
   return (
     <header className="header">
-      <div className="announce">
-        <span className="spark">✸</span>
-        <span>New drop: Articulated Dragon</span>
-        <span className="announce-pill">Now live</span>
-        <Link href="/products/articulated-dragon" className="announce-link">Shop it ↗</Link>
-      </div>
+      <AnnouncementBar offers={offers} />
       <div className="container header-inner">
         <Link href="/" className="logo" aria-label="MORPHR home">
           <span className="logo-badge">MORPHR</span>
