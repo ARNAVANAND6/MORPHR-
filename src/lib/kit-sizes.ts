@@ -75,10 +75,10 @@ export const kitSizes: Record<string, KitSize> = {
   // Two buyers: "about 4 inches long by 2 inches", and 19 cm long when printed at 200%
   "formula-1-kit-card": { size: "9.5 × 5 cm", axes: "L × W", basis: "buyers" },
 
-  // Scale is stated, but there is no single reliable real-world size to work from
-  "x-wing-kit-card": { scale: "1:60", basis: "stated" },
-  "normandy-sr2-kit-card": { scale: "1:1000", basis: "stated" },
-  "volvo-fh-16-750-truck-kit-card": { scale: "1:35", basis: "stated" },
-  "army-truck-kit-card": { scale: "1:64", basis: "stated" },
-  "heavy-transport-series-1-3-lowbed-truck-kit-card": { scale: "1:87", basis: "stated" },
+  // Scale stated by the designer, size measured in the file
+  "x-wing-kit-card": { size: "19.3 cm", axes: "body length", scale: "1:60", basis: "file" },
+  "normandy-sr2-kit-card": { size: "15.7 cm", axes: "body length", scale: "1:1000", basis: "file" },
+  "volvo-fh-16-750-truck-kit-card": { size: "19.5 cm", axes: "chassis length", scale: "1:35", basis: "file" },
+  "army-truck-kit-card": { size: "16 × 12.1 cm", card: true, scale: "1:64", basis: "file" },
+  "heavy-transport-series-1-3-lowbed-truck-kit-card": { size: "18.6 × 13 cm", card: true, scale: "1:87", basis: "file" },
 };
