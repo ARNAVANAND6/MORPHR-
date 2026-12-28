@@ -306,15 +306,6 @@ const extraPhotos: Record<string, string[]> = {
     "2025-11-23_9610fa8546f098.jpg",
     "2025-11-23_517b99d867c7e.jpg",
   ],
-  "su-100-tank-destroyer-t34-modular-kit-1-35-scale": [
-    "38d323daea545a8d.jpg",
-    "e256e72c033c8d72.jpg",
-    "033c9820ef9207e0.jpg",
-    "76f6a3cd4e2eba40.jpg",
-    "0892f2f1eda2c535.jpg",
-    "b260adbb4939243a.jpg",
-    "8386a6f6bdb17c2e.jpg",
-  ],
   "glue-free-assembly-tiger-ii-tank-1-350-scale": [
     "9006c41b22296aef.jpg",
     "b6ef131b51753815.jpg",
@@ -678,15 +669,6 @@ const extraPhotos: Record<string, string[]> = {
     "920669181a785980.jpg",
     "7a978517b5ca79d5.jpg",
     "547a068fa95f9e2e.jpg",
-  ],
-  "t-34-tank-magnetic-modular-platform-1-35-scale-t34": [
-    "758ba2b869e89c58.jpg",
-    "9ab3723cb3f89769.jpg",
-    "cda1f0d00bd8af18.jpg",
-    "79fe4a53b36c8240.jpg",
-    "caa404924b35fb77.jpg",
-    "b6a4693170ff1de5.jpg",
-    "37de3907fa8241cb.jpg",
   ],
   "french-leclerc-tank-movable-gun-barrel-1-35-scale": [
     "151075fa7778edaf.jpg",

@@ -618,19 +618,6 @@ export const kits: Kit[] = [
     "url": "https://makerworld.com/en/models/2032446-sa-6-air-defence-missile-launcher-vehicle-1-35"
   },
   {
-    "slug": "su-100-tank-destroyer-t34-modular-kit-1-35-scale",
-    "name": "SU-100 Tank Destroyer T-34 Modular Kit 1/35",
-    "designer": "Bavaria_3D Tanks",
-    "group": "Military",
-    "description": "The SU-100 tank destroyer in 1/35, designed to share its running gear with the T-34 Magnetic Modular Platform.",
-    "printTimeHours": 12.9,
-    "filamentGrams": 259,
-    "colours": 3,
-    "license": "MakerWorld Exclusive",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US4ca0aae3453a37/design/b21872a3f9b2aff9.jpg",
-    "url": "https://makerworld.com/en/models/2659621-su-100-tank-destroyer-t34-modular-kit-1-35-scale"
-  },
-  {
     "slug": "glue-free-assembly-tiger-ii-tank-1-350-scale",
     "name": "Tiger II Tank Glue-Free 1/350",
     "designer": "Bavaria_3D Tanks",
@@ -1162,19 +1149,6 @@ export const kits: Kit[] = [
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US7d799de975d07a/design/ca47a80f2b052660.jpeg",
     "url": "https://makerworld.com/en/models/3158203-ztq-15-light-tank-cage-armor-1-35-scale-china"
-  },
-  {
-    "slug": "t-34-tank-magnetic-modular-platform-1-35-scale-t34",
-    "name": "T-34 Tank Magnetic Modular Platform 1/35",
-    "designer": "Bavaria_3D Tanks",
-    "group": "Military",
-    "description": "A modular 1/35 T-34 with parts for both the T-34-85 and the T-34-76, swapped using magnets. The full build uses 11 M2.5×6 mm screws and 22 small 4×2 mm magnets.",
-    "printTimeHours": 14.3,
-    "filamentGrams": 304,
-    "colours": 2,
-    "license": "MakerWorld Exclusive",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US5b809e4db1d8e2/design/00f99022b0201259.jpg",
-    "url": "https://makerworld.com/en/models/2637402-t-34-tank-magnetic-modular-platform-1-35-scale-t34"
   },
   {
     "slug": "french-leclerc-tank-movable-gun-barrel-1-35-scale",

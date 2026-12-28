@@ -88,7 +88,6 @@ export const kitSizes: Record<string, KitSize> = {
   "38-t-hetzer-tank-destroyer-remastered-1-35-scale": { size: "17.9 × 7.5 × 6.2 cm", axes: "L (gun forward) × W × H", scale: "1:35", basis: "scale" }, // 6.27 × 2.63 × 2.17 m
   "uss-perry-class-guided-missile-frigate-1-350-scale": { size: "38.7 × 3.9 cm", axes: "L × beam", scale: "1:350", basis: "scale" }, // 135.6 × 13.7 m
   "sa-6-air-defence-missile-launcher-vehicle-1-35": { size: "21.1 × 9.1 × 9.9 cm", axes: "L × W × H", scale: "1:35", basis: "scale" }, // 7.389 × 3.18 × 3.45 m
-  "su-100-tank-destroyer-t34-modular-kit-1-35-scale": { size: "27 × 8.6 × 6.4 cm", axes: "L (gun forward) × W × H", scale: "1:35", basis: "scale" }, // 9.45 × 3 × 2.25 m
   "glue-free-assembly-tiger-ii-tank-1-350-scale": { size: "2.9 × 1.1 × 0.9 cm", axes: "L (gun forward) × W × H", scale: "1:350", basis: "scale" }, // 10.29 × 3.75 × 3.09 m
   "panhard-ebr-1951-fl-11-armoured-vehicle-1-35": { size: "17.6 × 6.9 × 6.4 cm", axes: "L (gun forward) × W × H", scale: "1:35", basis: "scale" }, // 6.15 × 2.42 × 2.24 m
   "flakpanzer-341-coelian-anti-aircraft-tank-1-35": { size: "19.6 × 9.3 × 8 cm", axes: "hull L × W × H", scale: "1:35", basis: "scale" }, // 6.87 × 3.27 × 2.8 m
@@ -130,7 +129,6 @@ export const kitSizes: Record<string, KitSize> = {
   "m24-chaffee-light-tank-united-states-1-35-scale": { size: "15.9 × 8.6 × 7.9 cm", axes: "L (gun forward) × W × H", scale: "1:35", basis: "scale" }, // 5.56 × 3 × 2.77 m
   "kv-2-2-2-meme-triple-152-mm-gun-1-35-scale": { size: "19.1 × 9.6 cm", axes: "hull L × W", scale: "1:35", basis: "scale" }, // 6.67 × 3.35 m
   "ztq-15-light-tank-cage-armor-1-35-scale-china": { size: "26.3 × 9.4 cm", axes: "L (gun forward) × W", scale: "1:35", basis: "scale" }, // 9.2 × 3.3 m
-  "t-34-tank-magnetic-modular-platform-1-35-scale-t34": { size: "23.3 × 8.6 × 7.4 cm", axes: "L (gun forward) × W × H, as T-34-85", scale: "1:35", basis: "scale" }, // 8.15 × 3 × 2.6 m
   "french-leclerc-tank-movable-gun-barrel-1-35-scale": { size: "28.2 × 10.3 × 7.2 cm", axes: "L (gun forward) × W × H", scale: "1:35", basis: "scale" }, // 9.87 × 3.6 × 2.53 m
   "mark-iv-male-heavy-tank-wwi-britain-1-35-scale": { size: "23 × 11.8 × 7.1 cm", axes: "L × W × H", scale: "1:35", basis: "scale" }, // 8.05 × 4.12 × 2.49 m
   "m26-pershing-tank-united-states-army-1-35-scale": { size: "24.7 × 10 × 7.9 cm", axes: "L (gun forward) × W × H", scale: "1:35", basis: "scale" }, // 8.65 × 3.51 × 2.78 m
