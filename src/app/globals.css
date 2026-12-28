@@ -186,6 +186,7 @@ code { background: var(--paper-2); border: 1.5px solid var(--ink); padding: 1px 
 .specs div:nth-last-child(-n+2) { border-bottom: 0; }
 .specs dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 900; color: var(--red); }
 .specs dd { margin: 2px 0 0; font-weight: 800; }
+.spec-note { display: block; font-size: .78rem; font-weight: 500; opacity: .7; }
 
 .faq { border: var(--line); box-shadow: var(--shadow); background: #fff; }
 .faq details { border-bottom: var(--line); }

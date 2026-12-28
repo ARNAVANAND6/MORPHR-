@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getKit, kitDisplayGrams, kitPrice, kitProduct, kits } from "@/lib/kits";
+import { kitSizes } from "@/lib/kit-sizes";
 import { AddToCart } from "@/components/AddToCart";
 import { formatINR } from "@/lib/format";
 import { KitCard } from "@/components/KitCard";
@@ -20,6 +21,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
   const { slug } = await params;
   const kit = getKit(slug);
   if (!kit) notFound();
+  const size = kitSizes[kit.slug];
   const more = kits.filter((k) => k.group === kit.group && k.slug !== kit.slug).slice(0, 3);
 
   return (
@@ -43,6 +45,19 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
             </div>
             <p className="lead">{kit.description}</p>
             <dl className="specs">
+              {size && (
+                <div>
+                  <dt>{size.size ? "Dimensions" : "Scale"}</dt>
+                  <dd>
+                    {size.size ? `Approx. ${size.size}` : size.scale}
+                    {size.size && (
+                      <span className="spec-note">
+                        {size.axes}, assembled{size.scale && ` · ${size.scale} scale`}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              )}
               <div><dt>Weight</dt><dd>{kitDisplayGrams(kit)} g</dd></div>
               <div><dt>Colours</dt><dd>{kit.colours}</dd></div>
               <div><dt>Licence</dt><dd>{kit.license}</dd></div>
