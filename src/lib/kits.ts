@@ -16,6 +16,33 @@
 import { retailPrice } from "./print-cost";
 import type { Product } from "./products";
 
+/** Swatches for the filament colours the kits are printed in. */
+export const kitColours = {
+  "Black": "#161616",
+  "White": "#ffffff",
+  "Light grey": "#c1c1c1",
+  "Grey": "#8e9194",
+  "Dark grey": "#545454",
+  "Blue grey": "#5b6579",
+  "Cream": "#f3e9cf",
+  "Sand": "#dcc59c",
+  "Khaki": "#b39b84",
+  "Brown": "#9c5f41",
+  "Army green": "#68724d",
+  "Green": "#3fae49",
+  "Turquoise": "#6fcfc0",
+  "Blue": "#375172",
+  "Navy blue": "#042f56",
+  "Yellow": "#f2c94c",
+  "Gold": "#e5b03d",
+  "Orange": "#ff6a13",
+  "Red": "#c12e1f",
+  "Dark red": "#800000",
+  "Pink": "#e79ab8",
+} as const;
+
+export type KitColour = keyof typeof kitColours;
+
 export type KitGroup = "Aircraft" | "Military" | "Cars & Trucks" | "Sci-fi & Fun";
 
 export interface Kit {
@@ -28,7 +55,8 @@ export interface Kit {
   description: string;
   printTimeHours: number;
   filamentGrams: number;
-  colours: number;
+  /** Main colour first, matched to the cover photo (or to the print file for the one-colour versions). */
+  colours: KitColour[];
   license: string;
   /** Designer's cover photo, hosted by MakerWorld */
   image: string;
@@ -46,7 +74,7 @@ export const kits: Kit[] = [
     "description": "With its signature bubble canopy and unmistakable silhouette, the Mustang is one of the most legendary fighters of World War II. Printed in one plain colour, ready for you to paint. The coloured markings in the photos are not included.",
     "printTimeHours": 3.2,
     "filamentGrams": 72,
-    "colours": 1,
+    "colours": ["Grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US138c9dc45dad93/design/2025-06-12_3ad15884fd9068.gif",
     "url": "https://makerworld.com/en/models/1511632-p51d-mustang-plane-kit-card"
@@ -60,7 +88,7 @@ export const kits: Kit[] = [
     "description": "A miniature kit card inspired by one of the most recognisable modern tactical shotgun designs. Printed in one colour.",
     "printTimeHours": 1.1,
     "filamentGrams": 14,
-    "colours": 1,
+    "colours": ["Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USc22a9d976458f2/1148789655/instance/2922aecb384e9528.jpg",
     "url": "https://makerworld.com/en/models/3614279-bm4-tactical-mini-shotgun-kit-card"
@@ -74,7 +102,7 @@ export const kits: Kit[] = [
     "description": "Inspired by compact submachine gun designs, the Mini EVO captures a distinctive silhouette in a miniature, collectible kit card. Designed from scratch to print in PLA with two colours.",
     "printTimeHours": 5.6,
     "filamentGrams": 75,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US4df7f160aa7341/design/ba213947392af228.png",
     "url": "https://makerworld.com/en/models/3429107-mini-evo-kit-card"
@@ -88,7 +116,7 @@ export const kits: Kit[] = [
     "description": "The iconic M2 Browning heavy machine gun, designed by John Browning and in service since the 1930s, turned into a kit card. Printed in one colour.",
     "printTimeHours": 5.0,
     "filamentGrams": 115,
-    "colours": 1,
+    "colours": ["Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/947265598/USf192f66c67f2a/6scf4g9zin/design/5026e9561b2e53db.jpg",
     "url": "https://makerworld.com/en/models/3587272-m2-browning-kit-card"
@@ -102,7 +130,7 @@ export const kits: Kit[] = [
     "description": "A B-29 Superfortress kit card for aviation fans who want to build and display their aircraft. Comes with or without a frame; the engines are colour-coded for easy assembly.",
     "printTimeHours": 6.6,
     "filamentGrams": 133,
-    "colours": 4,
+    "colours": ["Light grey", "Black", "White", "Gold"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US539503e822fa87/design/2025-07-30_02d3f5d7b2391.jpg",
     "url": "https://makerworld.com/en/models/1653693-b-29-plane-kit-card"
@@ -116,7 +144,7 @@ export const kits: Kit[] = [
     "description": "An SR-71 Blackbird kit card for aviation fans who want to build and display their aircraft. Available as a small or large kit, with or without a frame.",
     "printTimeHours": 3.2,
     "filamentGrams": 56,
-    "colours": 4,
+    "colours": ["Black", "Light grey", "Dark grey", "Dark red"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USc5210d53895b23/design/2024-02-22_67a70a019bbf2.jpg",
     "url": "https://makerworld.com/en/models/199176-sr-71-plane-kit-card"
@@ -130,7 +158,7 @@ export const kits: Kit[] = [
     "description": "A detailed 1/35 scale Sherman M4A1 medium tank of the United States Army, with a tank tool accessory set. Tuned for PLA so the parts fit together accurately.",
     "printTimeHours": 11.4,
     "filamentGrams": 200,
-    "colours": 4,
+    "colours": ["Army green", "Black", "Grey", "White"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US544a305b0ef7fb/design/b83236d441a84766.jpg",
     "url": "https://makerworld.com/en/models/3233609-sherman-m4a1-medium-tank-united-states-army-1-35"
@@ -144,7 +172,7 @@ export const kits: Kit[] = [
     "description": "The Lockheed U-2 Dragon Lady, one of the most iconic high-altitude reconnaissance aircraft ever built, as a snap-together kit. Designed during the Cold War, it flies at extreme altitudes above 70,000 ft.",
     "printTimeHours": 11.5,
     "filamentGrams": 362,
-    "colours": 3,
+    "colours": ["Black", "Gold", "Red"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US4e9bbdf723e78f/design/e9b1f7a54f1de50b.png",
     "url": "https://makerworld.com/en/models/2769576-u-2-dragon-lady-snapkit-masterbuilds"
@@ -158,7 +186,7 @@ export const kits: Kit[] = [
     "description": "A single-colour stegosaurus 3D puzzle split across two cards (A and B) so it also fits the A1 mini. Each piece is about 1.3 mm thick for a snug, glue-free fit.",
     "printTimeHours": 2.4,
     "filamentGrams": 32,
-    "colours": 1,
+    "colours": ["Cream"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US39e7ad96f14b00/design/2024-03-12_2d8796f15e5d5.jpeg",
     "url": "https://makerworld.com/en/models/249484-stegosaurus-3d-puzzle-kit-card"
@@ -172,7 +200,7 @@ export const kits: Kit[] = [
     "description": "The time-travelling DeLorean DMC-12 as a 1:40 scale kit card. No glue needed, with improvements for easier assembly, strength and a better look.",
     "printTimeHours": 2.0,
     "filamentGrams": 39,
-    "colours": 1,
+    "colours": ["Light grey"],
     "license": "CC BY-NC-SA",
     "image": "https://makerworld.bblmw.com/makerworld/model/USa7ccb9fa3511fc/design/2024-03-23_2f3d784454316.png",
     "url": "https://makerworld.com/en/models/376939-delorean-dmc-12-back-to-the-future-kit-card"
@@ -186,7 +214,7 @@ export const kits: Kit[] = [
     "description": "An iconic grenade launcher silhouette turned into a kit card. Designed from scratch to print in PLA with two colours.",
     "printTimeHours": 8.0,
     "filamentGrams": 105,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US30f8cd8f15eb6d/design/fcbb3eeaaacb534a.png",
     "url": "https://makerworld.com/en/models/3417766-grenade-launcher-kit-card"
@@ -200,7 +228,7 @@ export const kits: Kit[] = [
     "description": "A 1/32 Defender 90 kit card with a working steering mechanism, from a designer who loves functional RC vehicles.",
     "printTimeHours": 3.2,
     "filamentGrams": 73,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "MakerWorld Exclusive",
     "image": "https://makerworld.bblmw.com/makerworld/model/USfbf9811e342a01/design/fa63911b522cdb54.jpg",
     "url": "https://makerworld.com/en/models/3476437-defender-90-kit-card-1-32"
@@ -214,7 +242,7 @@ export const kits: Kit[] = [
     "description": "A combiner set inspired by the Transformers Bruticus team. Some parts need glue to assemble.",
     "printTimeHours": 10.0,
     "filamentGrams": 111,
-    "colours": 1,
+    "colours": ["White"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/DSM00000003144292/design/882d8b1d444d9e9d.png",
     "url": "https://makerworld.com/en/models/3144292-transformers-bruticus-set"
@@ -228,7 +256,7 @@ export const kits: Kit[] = [
     "description": "A large recreation of the M35 MAKO from Mass Effect 1, split into many parts sorted by segment and colour. Most parts friction-fit together.",
     "printTimeHours": 49.6,
     "filamentGrams": 904,
-    "colours": 6,
+    "colours": ["White", "Black", "Red", "Grey", "Green"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USc8c830a7e23317/design/2025-09-04_65562343f6e5b.jpg",
     "url": "https://makerworld.com/en/models/1764079-mass-effect-1-m35-mako"
@@ -242,7 +270,7 @@ export const kits: Kit[] = [
     "description": "The second entry in the Heavy Transport kit card series: a modular tube transporter built to haul oversized cylindrical loads like tanks, turbines or pipelines.",
     "printTimeHours": 11.3,
     "filamentGrams": 178,
-    "colours": 4,
+    "colours": ["Yellow", "Dark grey", "Black", "White"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US627f9bd7a56151/design/2025-05-27_35b19a7670b89.png",
     "url": "https://makerworld.com/en/models/1458994-heavy-transport-series-2-3-tube-transport-kitcard"
@@ -256,7 +284,7 @@ export const kits: Kit[] = [
     "description": "A 1/32 scale tribute to the legendary 288 GTO. No glue, with spinning wheels.",
     "printTimeHours": 9.8,
     "filamentGrams": 166,
-    "colours": 4,
+    "colours": ["Red", "Black", "Light grey", "Orange"],
     "license": "MakerWorld Exclusive",
     "image": "https://makerworld.bblmw.com/makerworld/model/US99bf8336038d1/design/d7b5d63cd10da4c6.png",
     "url": "https://makerworld.com/en/models/2967278-288-gto-inspired-1-32-kit-card"
@@ -270,7 +298,7 @@ export const kits: Kit[] = [
     "description": "A V-22 Osprey tiltrotor kit card for aviation fans who want to build and display their aircraft. Comes with or without a frame.",
     "printTimeHours": 6.2,
     "filamentGrams": 147,
-    "colours": 3,
+    "colours": ["Dark grey", "Black", "Light grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US2cfe084f1430a1/design/2025-05-21_bd46458ea3a9e8.gif",
     "url": "https://makerworld.com/en/models/1439243-v-22-tiltrotor-kit-card"
@@ -284,7 +312,7 @@ export const kits: Kit[] = [
     "description": "A 1/32 kit card inspired by the Beta Montecarlo Turbo Group 5 race car, made as a yearly Le Mans tribute.",
     "printTimeHours": 7.8,
     "filamentGrams": 142,
-    "colours": 4,
+    "colours": ["Navy blue", "Black", "Light grey", "Red"],
     "license": "MakerWorld Exclusive",
     "image": "https://makerworld.bblmw.com/makerworld/model/US3d187bc434f4df/design/32f770a63e321a81.png",
     "url": "https://makerworld.com/en/models/2918433-beta-montecarlo-group-5-inspired-kitcard-1-32"
@@ -298,7 +326,7 @@ export const kits: Kit[] = [
     "description": "A CH-47 Chinook twin-rotor helicopter kit card for aviation fans. Comes with or without a frame.",
     "printTimeHours": 8.0,
     "filamentGrams": 190,
-    "colours": 3,
+    "colours": ["Army green", "Black", "Light grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US7806938dd95ed0/design/2420657f1f23f079.jpg",
     "url": "https://makerworld.com/en/models/2544543-ch-47-chinook-helicopter-kit-card"
@@ -312,7 +340,7 @@ export const kits: Kit[] = [
     "description": "A 1/35 scale Volvo FH16 750 8x4 tractor unit. Best printed in PLA; assembly needs a sharp knife and glue.",
     "printTimeHours": 17.4,
     "filamentGrams": 272,
-    "colours": 4,
+    "colours": ["Yellow", "Black", "Grey", "White"],
     "license": "Standard Community Use",
     "image": "https://makerworld.bblmw.com/makerworld/model/US333bfc1ffbd74e/design/ef815a15931a93bc.jpg",
     "url": "https://makerworld.com/en/models/3373494-volvo-fh-16-750-truck-kit-card"
@@ -326,7 +354,7 @@ export const kits: Kit[] = [
     "description": "A 1:64 print-in-place Sherman M4A4 kit card. Snip the parts free with flush cutters, then assemble. Contains small parts.",
     "printTimeHours": 4.3,
     "filamentGrams": 52,
-    "colours": 2,
+    "colours": ["Army green", "Brown"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US619a81edbdffbd/design/2025-08-24_7212fbc492649.png",
     "url": "https://makerworld.com/en/models/1730138-sherman-m4a4-kitcard"
@@ -340,7 +368,7 @@ export const kits: Kit[] = [
     "description": "A 1/32 kit card homage to the legendary 037 Stradale rally machine. No glue, with spinning wheels.",
     "printTimeHours": 10.7,
     "filamentGrams": 147,
-    "colours": 4,
+    "colours": ["Red", "Black", "Light grey", "White"],
     "license": "MakerWorld Exclusive",
     "image": "https://makerworld.bblmw.com/makerworld/model/US18bbcf20612bb6/design/ca2232cd83a78a79.png",
     "url": "https://makerworld.com/en/models/2512443-037-inspired-kit-card-1-32-scale"
@@ -354,7 +382,7 @@ export const kits: Kit[] = [
     "description": "A 1/35 scale Oshkosh MTVR 6x6 truck. Assembly takes patience and basic tools: a sharp knife, a file and glue.",
     "printTimeHours": 14.0,
     "filamentGrams": 192,
-    "colours": 2,
+    "colours": ["Army green", "Black"],
     "license": "Standard Community Use",
     "image": "https://makerworld.bblmw.com/makerworld/model/US4fede6a22a9c48/design/26c06002fa026a34.jpg",
     "url": "https://makerworld.com/en/models/3153171-oshkosh-mtvr-6x6-kit-card-1-35"
@@ -368,7 +396,7 @@ export const kits: Kit[] = [
     "description": "A hot rod that prints flat and assembles into a mini car for your desk. No glue, no tools and no AMS needed.",
     "printTimeHours": 5.7,
     "filamentGrams": 86,
-    "colours": 1,
+    "colours": ["Yellow", "Black"],
     "license": "MakerWorld Exclusive",
     "image": "https://makerworld.bblmw.com/makerworld/model/USb9fc7722103358/design/d7ef8268b5298ea3.jpg",
     "url": "https://makerworld.com/en/models/2306664-hot-rod-kit-card-no-ams"
@@ -382,7 +410,7 @@ export const kits: Kit[] = [
     "description": "Step back into the skies of WWII with the legendary four-engine B-17 Flying Fortress, a symbol of Allied air power, as a kit card.",
     "printTimeHours": 7.8,
     "filamentGrams": 143,
-    "colours": 4,
+    "colours": ["Light grey", "Orange", "White", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USd5149ebd2cd105/design/2025-07-24_5645aa8dc3ab48.jpg",
     "url": "https://makerworld.com/en/models/1634582-b-17-flying-fortress-plane-kit-card"
@@ -396,7 +424,7 @@ export const kits: Kit[] = [
     "description": "The legendary variable-sweep-wing F-14 Tomcat as a kit. Printed in one plain colour, ready for you to paint. The painted markings in the photos are not included.",
     "printTimeHours": 4.6,
     "filamentGrams": 82,
-    "colours": 1,
+    "colours": ["Grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USeb5f999aed48a4/design/2025-02-27_d5938aa4f9edb.gif",
     "url": "https://makerworld.com/en/models/1156265-f-14-tomcat-plane-kit-card"
@@ -410,7 +438,7 @@ export const kits: Kit[] = [
     "description": "A 1/32 scale tribute to one of the most iconic supercars of its era.",
     "printTimeHours": 6.3,
     "filamentGrams": 94,
-    "colours": 4,
+    "colours": ["Red", "Black", "Grey", "Orange"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US10af943b9b4d8c/design/0706cf3af820b0b6.png",
     "url": "https://makerworld.com/en/models/3195597-f40-inspired-kit-card-1-32-scale"
@@ -424,7 +452,7 @@ export const kits: Kit[] = [
     "description": "A working mechanical video game kit card: once assembled, every part can be operated and watched in action, showing how simple mechanisms turn a push into movement.",
     "printTimeHours": 2.4,
     "filamentGrams": 69,
-    "colours": 1,
+    "colours": ["Light grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USa23d92a6173203/design/e6508bd352a9b396.jpg",
     "url": "https://makerworld.com/en/models/3286510-video-game-kit-card"
@@ -438,7 +466,7 @@ export const kits: Kit[] = [
     "description": "Build your own Formula 1 racer with this snap-together kit card. No supports required, and great for beginners and seasoned makers alike.",
     "printTimeHours": 1.7,
     "filamentGrams": 22,
-    "colours": 2,
+    "colours": ["White", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USb4c691bf68362d/design/2025-05-30_c0d448770873a.jpeg",
     "url": "https://makerworld.com/en/models/1471294-formula-1-kit-card"
@@ -452,7 +480,7 @@ export const kits: Kit[] = [
     "description": "A kit card of a Star Wars DT-series Sentry Droid. A great gift for friends who love the galaxy far, far away.",
     "printTimeHours": 5.0,
     "filamentGrams": 55,
-    "colours": 2,
+    "colours": ["Blue", "Light grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US537dccb364ce61/design/2024-11-25_9a332602b89b.jpg",
     "url": "https://makerworld.com/en/models/769934-dt-sentry-droid-kit-card-starwars"
@@ -466,7 +494,7 @@ export const kits: Kit[] = [
     "description": "A remastered 1/35 Hetzer, the compact German tank destroyer built on the 38(t) chassis, with working suspension and a movable main gun.",
     "printTimeHours": 9.9,
     "filamentGrams": 145,
-    "colours": 3,
+    "colours": ["Khaki", "Black", "Sand"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USce732d55177aa9G/design/62f2a66284594137.jpeg",
     "url": "https://makerworld.com/en/models/3837323-38-t-hetzer-tank-destroyer-remastered-1-35-scale"
@@ -480,7 +508,7 @@ export const kits: Kit[] = [
     "description": "A 1/350 Oliver Hazard Perry-class guided missile frigate of the United States Navy. The missile launcher, main gun and CIWS move. Lots of small, delicate parts, so it suits patient builders.",
     "printTimeHours": 10.3,
     "filamentGrams": 188,
-    "colours": 4,
+    "colours": ["Grey", "Red", "Black", "Yellow"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US377b187c453bbd/i457lkcan3/design/2025-10-08_c0f5061d46c3a.jpeg",
     "url": "https://makerworld.com/en/models/1866607-uss-perry-class-guided-missile-frigate-1-350-scale"
@@ -494,7 +522,7 @@ export const kits: Kit[] = [
     "description": "The tracked launcher of the Soviet 2K12 Kub (SA-6 Gainful) air defence system in 1/35, carrying its three missiles.",
     "printTimeHours": 14.8,
     "filamentGrams": 291,
-    "colours": 5,
+    "colours": ["Army green", "Grey", "Black", "Sand", "White"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US680d1e5266347e/design/2025-12-01_e9c47c94601dc.jpeg",
     "url": "https://makerworld.com/en/models/2032446-sa-6-air-defence-missile-launcher-vehicle-1-35"
@@ -508,7 +536,7 @@ export const kits: Kit[] = [
     "description": "A fingertip-sized 1/350 Tiger II that snaps together without glue. A good crew-mate for 1/350 ships.",
     "printTimeHours": 0.5,
     "filamentGrams": 3,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USf9aebaca09a674/design/00cec0892eadb981.jpeg",
     "url": "https://makerworld.com/en/models/3452849-glue-free-assembly-tiger-ii-tank-1-350-scale"
@@ -522,7 +550,7 @@ export const kits: Kit[] = [
     "description": "The French eight-wheeled Panhard EBR reconnaissance vehicle in 1/35, with the FL-11 turret.",
     "printTimeHours": 9.9,
     "filamentGrams": 158,
-    "colours": 3,
+    "colours": ["Blue grey", "Black", "Sand"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US6319280ff85b3b/design/9b1605ded06c7c98.png",
     "url": "https://makerworld.com/en/models/3558118-panhard-ebr-1951-fl-11-armoured-vehicle-1-35"
@@ -536,7 +564,7 @@ export const kits: Kit[] = [
     "description": "The Coelian, a German anti-aircraft design that put twin guns in an enclosed turret on the Panther chassis, in 1/35.",
     "printTimeHours": 17.8,
     "filamentGrams": 336,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USf980c2161d0ace/design/0ea94cf247734848.jpeg",
     "url": "https://makerworld.com/en/models/3519773-flakpanzer-341-coelian-anti-aircraft-tank-1-35"
@@ -550,7 +578,7 @@ export const kits: Kit[] = [
     "description": "Canada's Skink in 1/35: four 20 mm autocannons in an enclosed turret on the Grizzly chassis, developed in 1943–44 for the First Canadian Army.",
     "printTimeHours": 16.4,
     "filamentGrams": 220,
-    "colours": 4,
+    "colours": ["Army green", "Black", "Sand", "Grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USa333cfcd8ef3ae/design/3aaa6aebd2dc29cf.jpeg",
     "url": "https://makerworld.com/en/models/3322163-canadian-skink-anti-aircraft-tank-1-35-scale"
@@ -564,7 +592,7 @@ export const kits: Kit[] = [
     "description": "The 1954 version of the French eight-wheeled Panhard EBR in 1/35, with its larger oscillating turret.",
     "printTimeHours": 11.0,
     "filamentGrams": 180,
-    "colours": 3,
+    "colours": ["Army green", "Black", "Sand"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USd14aa871f39fd/design/678935e9b3a55082.jpeg",
     "url": "https://makerworld.com/en/models/3269751-panhard-ebr-1954-armoured-vehicle-1-35-scale"
@@ -578,7 +606,7 @@ export const kits: Kit[] = [
     "description": "Kugelblitz means ball lightning. This late-war German anti-aircraft tank carried twin 30 mm autocannons in a ball-shaped turret on the Panzer IV chassis. 1/35 scale.",
     "printTimeHours": 9.9,
     "filamentGrams": 179,
-    "colours": 2,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US3a4adc087329b4/design/de4c93f2f084e82a.jpg",
     "url": "https://makerworld.com/en/models/3199093-flakpanzer-iv-kugelblitz-anti-aircraft-tank-1-35"
@@ -592,7 +620,7 @@ export const kits: Kit[] = [
     "description": "The Jagdtiger heavy tank destroyer in compact 1/72 scale, with a movable barrel.",
     "printTimeHours": 8.2,
     "filamentGrams": 66,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USef2c07a3a5a694/design/e01d77c59b7b63e7.jpg",
     "url": "https://makerworld.com/en/models/3136769-jagdtiger-tank-destroyer-with-movable-barrel-1-72"
@@ -606,7 +634,7 @@ export const kits: Kit[] = [
     "description": "France's Leclerc main battle tank in compact 1/72 scale, with a movable gun barrel.",
     "printTimeHours": 7.3,
     "filamentGrams": 66,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USe85d47813fe6bf/design/7dc7b60644ae5823.jpg",
     "url": "https://makerworld.com/en/models/3050525-french-leclerc-tank-movable-gun-barrel-1-72-scale"
@@ -620,7 +648,7 @@ export const kits: Kit[] = [
     "description": "A twin-barrel anti-aircraft tank on the enormous Maus hull, in 1/35. One of the biggest models in the range.",
     "printTimeHours": 26.3,
     "filamentGrams": 603,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US808be04ab58b44/design/2788edf9e48d2ff2.jpeg",
     "url": "https://makerworld.com/en/models/3015312-flakmaus-twin-barrel-anti-aircraft-gun-1-35-scale"
@@ -634,7 +662,7 @@ export const kits: Kit[] = [
     "description": "The Wirbelwind (whirlwind) in 1/35: a quad 20 mm anti-aircraft gun in an open, many-sided turret on the Panzer IV chassis.",
     "printTimeHours": 10.7,
     "filamentGrams": 198,
-    "colours": 2,
+    "colours": ["Turquoise", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USa8bec683f5dfa0/design/ce4f3445ef4d64a2.jpg",
     "url": "https://makerworld.com/en/models/2833231-flakpanzer-iv-wirbelwind-anti-aircraft-tank-1-35"
@@ -648,7 +676,7 @@ export const kits: Kit[] = [
     "description": "The Soviet SU-152 in 1/35, a 152 mm howitzer in a fixed casemate on the KV chassis.",
     "printTimeHours": 11.0,
     "filamentGrams": 234,
-    "colours": 1,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US1708bd9ad201e5/design/2025-11-13_e8e36790dd42e.jpg",
     "url": "https://makerworld.com/en/models/1993871-su-152-self-propelled-heavy-howitzer-1-35-scale"
@@ -662,7 +690,7 @@ export const kits: Kit[] = [
     "description": "The Jagdtiger heavy tank destroyer, based on the Tiger II, in 1/35 with a movable barrel.",
     "printTimeHours": 20.2,
     "filamentGrams": 392,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US4534bc5d153055/design/2025-09-20_c8c87cc846496.jpeg",
     "url": "https://makerworld.com/en/models/1801469-jagdtiger-tank-destroyer-with-movable-barrel-1-35"
@@ -676,7 +704,7 @@ export const kits: Kit[] = [
     "description": "The Soviet SU-100 tank destroyer in 1/35, designed for easy assembly.",
     "printTimeHours": 10.2,
     "filamentGrams": 213,
-    "colours": 1,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US4ca24139192c1e/design/2025-09-21_3056efe9e4e0c.jpeg",
     "url": "https://makerworld.com/en/models/1780887-su-100-tank-destroyer-1-35-scale-easy-assembly"
@@ -690,7 +718,7 @@ export const kits: Kit[] = [
     "description": "The tiny Italian L3/33 CC tankette in 1/35, armed with an anti-tank rifle.",
     "printTimeHours": 3.3,
     "filamentGrams": 40,
-    "colours": 1,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US3fdb4cb7d42a6d/design/2025-08-23_31fa87d31fa27.jpeg",
     "url": "https://makerworld.com/en/models/1656996-italy-l3-33-cc-1-35-scale-war-thunder"
@@ -704,7 +732,7 @@ export const kits: Kit[] = [
     "description": "The Sturmtiger in 1/35: a 380 mm rocket mortar on the Tiger I chassis, with a movable barrel.",
     "printTimeHours": 16.4,
     "filamentGrams": 386,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USff50883a8a0c6c/design/2025-08-13_a664a5072efd4.jpeg",
     "url": "https://makerworld.com/en/models/1620118-sturmtiger-assault-gun-1-35-scale-with-movable-bar"
@@ -718,7 +746,7 @@ export const kits: Kit[] = [
     "description": "The Jagdpanther (hunting panther) tank destroyer in 1/35, built on the Panther chassis.",
     "printTimeHours": 14.8,
     "filamentGrams": 270,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USa6ea5c9aa8110d/design/2025-08-26_a64e4a970e9eb8.jpeg",
     "url": "https://makerworld.com/en/models/1587434-jagdpanther-tank-destroyer-1-35-hunting-panther"
@@ -732,7 +760,7 @@ export const kits: Kit[] = [
     "description": "A what-if super heavy tank destroyer on the E-100 hull, in 1/35.",
     "printTimeHours": 18.0,
     "filamentGrams": 390,
-    "colours": 1,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USe3c3fd8791095a/design/2025-06-19_2b67522fbb738.png",
     "url": "https://makerworld.com/en/models/1533631-jagdpanzer-e100-super-heavy-tank-destroyer-1-35"
@@ -746,7 +774,7 @@ export const kits: Kit[] = [
     "description": "The original 1/35 Hetzer tank destroyer from this designer, in the version with the 10.5 cm StuH 42 gun.",
     "printTimeHours": 6.6,
     "filamentGrams": 144,
-    "colours": 1,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USadb540897f47fb/design/2025-09-20_e32c0c3fab325.jpeg",
     "url": "https://makerworld.com/en/models/1447765-38-t-hetzer-tank-destroyer-1-35-scale-38t"
@@ -760,7 +788,7 @@ export const kits: Kit[] = [
     "description": "The Pz.Kpfw. 38(K) medium tank in 1/35, with a long gun and a full-size turret on a compact hull.",
     "printTimeHours": 10.9,
     "filamentGrams": 180,
-    "colours": 3,
+    "colours": ["Grey", "Black", "Sand"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/USbb9a4f93195d79G/zqcl1id03z/design/d8da49c921425817.jpeg",
     "url": "https://makerworld.com/en/models/3929838-pz-kpfw-38-k-medium-tank-1-35-scale"
@@ -774,7 +802,7 @@ export const kits: Kit[] = [
     "description": "The urban combat version of the French Leclerc main battle tank in 1/35, in United Nations livery.",
     "printTimeHours": 23.2,
     "filamentGrams": 426,
-    "colours": 4,
+    "colours": ["White", "Black", "Grey", "Red"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USdf33ff317d9351/design/c904a4a5552183d2.png",
     "url": "https://makerworld.com/en/models/3766919-leclerc-azur-mbt-united-nations-livery-1-35-scale"
@@ -788,7 +816,7 @@ export const kits: Kit[] = [
     "description": "The Soviet T-34-85 medium tank in 1/35, in the latest version with movable wheels and an adjustable gun barrel.",
     "printTimeHours": 11.8,
     "filamentGrams": 240,
-    "colours": 2,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/USde21f12acb492/bcgpvjkv8l/design/79bf3fad16979af5.png",
     "url": "https://makerworld.com/en/models/1582797-t34-85-medium-tank-t-34-85-1-35-scale-soviet-union"
@@ -802,7 +830,7 @@ export const kits: Kit[] = [
     "description": "The British Army's Challenger 2 main battle tank in 1/35, printed in three colours.",
     "printTimeHours": 22.7,
     "filamentGrams": 435,
-    "colours": 3,
+    "colours": ["Sand", "Black", "Red"],
     "license": "Standard Community Use",
     "image": "https://makerworld.bblmw.com/makerworld/model/USe8ef058b1c6177/design/14a8b3fa9d8a367d.jpeg",
     "url": "https://makerworld.com/en/models/3682726-challenger-2-british-main-battle-tank-1-35-scale"
@@ -816,7 +844,7 @@ export const kits: Kit[] = [
     "description": "The E-100, a German super heavy tank that never got past a prototype hull, in 1/35.",
     "printTimeHours": 19.8,
     "filamentGrams": 440,
-    "colours": 1,
+    "colours": ["Grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US78443d3e9107ca/design/2025-09-20_3e650cd7a56f1.jpeg",
     "url": "https://makerworld.com/en/models/1459311-e100-super-heavy-tank-1-35-germany-world-war-ii"
@@ -830,7 +858,7 @@ export const kits: Kit[] = [
     "description": "The original 76 mm gun version of the Soviet T-34 medium tank in 1/35.",
     "printTimeHours": 9.5,
     "filamentGrams": 213,
-    "colours": 1,
+    "colours": ["Army green"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US8474f1022c82e6/design/2025-07-08_5065bbe031cf2.jpg",
     "url": "https://makerworld.com/en/models/1499274-t34-medium-tank-1-35-t-34-76-soviet-union"
@@ -844,7 +872,7 @@ export const kits: Kit[] = [
     "description": "The Soviet T-26 light tank of the 1930s in 1/35, complete with its turret rail.",
     "printTimeHours": 5.4,
     "filamentGrams": 106,
-    "colours": 2,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USd1e64c92315390/design/2025-09-20_44ae6513e79d08.jpeg",
     "url": "https://makerworld.com/en/models/1552941-compact-light-tank-t26-1-35-scale"
@@ -858,7 +886,7 @@ export const kits: Kit[] = [
     "description": "The American M1A1 Abrams main battle tank in 1/35.",
     "printTimeHours": 15.9,
     "filamentGrams": 336,
-    "colours": 2,
+    "colours": ["Khaki", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US83b21c997d6b72/design/2025-09-21_22e7f970456b08.jpeg",
     "url": "https://makerworld.com/en/models/1640522-m1a1-abrams-1-35-scale-usa"
@@ -872,7 +900,7 @@ export const kits: Kit[] = [
     "description": "Britain's slow and heavily armoured Churchill infantry tank in 1/35.",
     "printTimeHours": 11.0,
     "filamentGrams": 240,
-    "colours": 1,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USfa92ec93061af1/design/2025-08-19_fc7a60d2b89fe.jpeg",
     "url": "https://makerworld.com/en/models/1695145-churchill-infantry-tank-british-1-35-scale"
@@ -886,7 +914,7 @@ export const kits: Kit[] = [
     "description": "The American M3 Lee medium tank in 1/35, with one gun in the hull and another in the turret.",
     "printTimeHours": 9.9,
     "filamentGrams": 195,
-    "colours": 1,
+    "colours": ["Khaki", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US8facea8f7a92b8/design/2025-08-19_144899eb2f90e.jpeg",
     "url": "https://makerworld.com/en/models/1712774-m3-lee-medium-tank-1-35-scale-usa"
@@ -900,7 +928,7 @@ export const kits: Kit[] = [
     "description": "China's ZTZ-99A main battle tank in 1/35.",
     "printTimeHours": 18.2,
     "filamentGrams": 387,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US7e185b05c9e39f/design/2025-08-26_a3fb16ee62cfd8.jpg",
     "url": "https://makerworld.com/en/models/1735736-ztz-99a-main-battle-tank-1-35-scale-china"
@@ -914,7 +942,7 @@ export const kits: Kit[] = [
     "description": "The planned final version of the Panther in 1/35, with its narrow Schmalturm turret.",
     "printTimeHours": 16.4,
     "filamentGrams": 297,
-    "colours": 2,
+    "colours": ["Pink", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US6986977500eba8/design/2025-09-05_6945f8465be408.jpeg",
     "url": "https://makerworld.com/en/models/1764555-panther-f-medium-tank-pz-kpfw-v-ausf-f-1-35-scale"
@@ -928,7 +956,7 @@ export const kits: Kit[] = [
     "description": "The Tiger II, better known as the King Tiger, in 1/35.",
     "printTimeHours": 21.1,
     "filamentGrams": 367,
-    "colours": 2,
+    "colours": ["Khaki", "Black"],
     "license": "Standard Community Use",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US1ee98b833466f3/diu6k8bpx0/design/2025-09-25_cde4c3c00ebcf.jpeg",
     "url": "https://makerworld.com/en/models/1810728-tiger-ii-heavy-tank-1-35-scale-tiger-2-king-tiger"
@@ -942,7 +970,7 @@ export const kits: Kit[] = [
     "description": "The early Tiger II with the rounded Porsche turret in 1/35, fitted with mesh side skirts.",
     "printTimeHours": 21.9,
     "filamentGrams": 410,
-    "colours": 2,
+    "colours": ["Pink", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USff472aa549fa06/design/2025-09-28_c18636d372689.jpeg",
     "url": "https://makerworld.com/en/models/1827260-tiger-ii-porsche-turret-with-mesh-side-skirts-1-35"
@@ -956,7 +984,7 @@ export const kits: Kit[] = [
     "description": "The Soviet KV-2 in 1/35, with its towering turret and 152 mm howitzer.",
     "printTimeHours": 11.8,
     "filamentGrams": 284,
-    "colours": 1,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US82cac2f0a4b3cb/design/2025-11-01_58c22d239629e8.jpg",
     "url": "https://makerworld.com/en/models/1948678-kv-2-heavy-tank-movable-wheels-cannon-1-35-scale"
@@ -970,7 +998,7 @@ export const kits: Kit[] = [
     "description": "The Soviet KV-1 heavy tank in 1/35, designed for easy assembly.",
     "printTimeHours": 10.4,
     "filamentGrams": 231,
-    "colours": 1,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USe11874b10a81ac/design/2025-11-08_ec50d5d3f94c6.jpg",
     "url": "https://makerworld.com/en/models/1975379-kv-1-heavy-tank-1-35-scale-easy-assembly"
@@ -984,7 +1012,7 @@ export const kits: Kit[] = [
     "description": "The Leopard 2 AV in 1/35, the prototype Germany sent to the United States for trials in the 1970s.",
     "printTimeHours": 16.6,
     "filamentGrams": 349,
-    "colours": 2,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US209a173098f7b5/design/2025-12-28_99ac88517a4f58.jpg",
     "url": "https://makerworld.com/en/models/2167962-leopard-2-av-prototype-main-battle-tank-1-35-scale"
@@ -998,7 +1026,7 @@ export const kits: Kit[] = [
     "description": "China's ZTQ-15 light tank in 1/35, with movable wheels.",
     "printTimeHours": 15.8,
     "filamentGrams": 331,
-    "colours": 2,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US204d414a216fbc/design/a9a3981494923c2e.jpg",
     "url": "https://makerworld.com/en/models/2211569-ztq-15-light-tank-with-movable-wheel-1-35-china"
@@ -1012,7 +1040,7 @@ export const kits: Kit[] = [
     "description": "The T26E4 Super Pershing of the United States Army in 1/35, a Pershing with a much longer 90 mm gun.",
     "printTimeHours": 15.5,
     "filamentGrams": 304,
-    "colours": 3,
+    "colours": ["Sand", "Black", "White"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USe80e6d6a25668d/design/32cf80c7313590b7.jpg",
     "url": "https://makerworld.com/en/models/2439963-t26e4-super-pershing-united-states-army-1-35-scale"
@@ -1026,7 +1054,7 @@ export const kits: Kit[] = [
     "description": "The short-barrelled Panzer IV Ausf. F1 in 1/35, in its extra-armour version.",
     "printTimeHours": 10.4,
     "filamentGrams": 177,
-    "colours": 2,
+    "colours": ["Khaki", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US2d8253fdb20560/izb2wxabf7/design/f46c535c8f59ced4.jpg",
     "url": "https://makerworld.com/en/models/2979261-panzer-iv-ausf-f1-heavy-armour-variant-1-35-scale"
@@ -1040,7 +1068,7 @@ export const kits: Kit[] = [
     "description": "The American M24 Chaffee light tank in 1/35.",
     "printTimeHours": 11.9,
     "filamentGrams": 193,
-    "colours": 3,
+    "colours": ["Army green", "Black", "White"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US9b476aae4ebd19/design/618d24e9a040bbf5.jpg",
     "url": "https://makerworld.com/en/models/3096161-m24-chaffee-light-tank-united-states-1-35-scale"
@@ -1054,7 +1082,7 @@ export const kits: Kit[] = [
     "description": "Three KV-2 turrets' worth of 152 mm guns stacked on one hull. It never existed, and that's the joke. 1/35 scale.",
     "printTimeHours": 16.1,
     "filamentGrams": 348,
-    "colours": 2,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USc828625b03d9e7/design/3867af73b5631f7b.jpg",
     "url": "https://makerworld.com/en/models/3285795-kv-2-2-2-meme-triple-152-mm-gun-1-35-scale"
@@ -1068,7 +1096,7 @@ export const kits: Kit[] = [
     "description": "China's ZTQ-15 light tank in 1/35, fitted with overhead cage armour.",
     "printTimeHours": 16.4,
     "filamentGrams": 343,
-    "colours": 3,
+    "colours": ["Sand", "Black", "Blue grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US7d799de975d07a/design/ca47a80f2b052660.jpeg",
     "url": "https://makerworld.com/en/models/3158203-ztq-15-light-tank-cage-armor-1-35-scale-china"
@@ -1082,7 +1110,7 @@ export const kits: Kit[] = [
     "description": "France's Leclerc main battle tank in 1/35, with a movable gun barrel.",
     "printTimeHours": 19.3,
     "filamentGrams": 387,
-    "colours": 2,
+    "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US40e8ca4801bbb6/design/b7428a9adbd98469.jpeg",
     "url": "https://makerworld.com/en/models/2582415-french-leclerc-tank-movable-gun-barrel-1-35-scale"
@@ -1096,7 +1124,7 @@ export const kits: Kit[] = [
     "description": "The British Mark IV of the First World War in 1/35, in the Male version with a gun in each side sponson.",
     "printTimeHours": 13.4,
     "filamentGrams": 326,
-    "colours": 3,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US5bc9c423884bbc/amytev43wi/design/70b8de03c1a0fa2d.jpg",
     "url": "https://makerworld.com/en/models/2399387-mark-iv-male-heavy-tank-wwi-britain-1-35-scale"
@@ -1110,7 +1138,7 @@ export const kits: Kit[] = [
     "description": "The M26 Pershing of the United States Army in 1/35.",
     "printTimeHours": 13.9,
     "filamentGrams": 275,
-    "colours": 3,
+    "colours": ["Army green", "Black", "White"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/USc0d464dc681544/i1nou04lli/design/a8e0734412d92d8a.jpg",
     "url": "https://makerworld.com/en/models/2338301-m26-pershing-tank-united-states-army-1-35-scale"
@@ -1124,7 +1152,7 @@ export const kits: Kit[] = [
     "description": "The Abrams X technology demonstrator in 1/35, with detailed running gear.",
     "printTimeHours": 25.8,
     "filamentGrams": 435,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US49eb00067cea73/design/2025-10-26_ceb2a59938ca6.jpeg",
     "url": "https://makerworld.com/en/models/1928908-abrams-x-us-4th-gen-main-battle-tank-1-35-scale"
@@ -1138,7 +1166,7 @@ export const kits: Kit[] = [
     "description": "The M4A3E8 'Easy Eight' Sherman in 1/35, the type made famous by the film Fury.",
     "printTimeHours": 15.9,
     "filamentGrams": 269,
-    "colours": 3,
+    "colours": ["Army green", "Black", "Sand"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USd521646a2b841f/design/2025-07-20_b0f872a87e4b38.png",
     "url": "https://makerworld.com/en/models/1607303-m4a3e8-sherman-fury-medium-tank-usa-1-35-scale"
@@ -1152,7 +1180,7 @@ export const kits: Kit[] = [
     "description": "The Panther Ausf. G medium tank in 1/35, printed in two colours.",
     "printTimeHours": 18.6,
     "filamentGrams": 341,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US81ca64357b6afd/design/d428bc496abe1f85.png",
     "url": "https://makerworld.com/en/models/3445436-panther-medium-tank-pz-kpfw-v-ausf-g-1-35-scale"
@@ -1166,7 +1194,7 @@ export const kits: Kit[] = [
     "description": "The modern German Panther KF51 in 1/35, with a movable main gun, a stowable missile launcher and a rotating machine gun.",
     "printTimeHours": 20.4,
     "filamentGrams": 455,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USfcc9b23581477d/design/2025-12-19_6e95a98d139c6.jpeg",
     "url": "https://makerworld.com/en/models/2134556-panther-kf51-german-4th-gen-main-battle-tank-1-35"
@@ -1180,7 +1208,7 @@ export const kits: Kit[] = [
     "description": "Germany's Leopard 2 A7 main battle tank in 1/35, with a movable cannon and rotating turret.",
     "printTimeHours": 19.7,
     "filamentGrams": 430,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USa7aa54ab1d011c/design/ffeb7e6a4c1860b4.jpg",
     "url": "https://makerworld.com/en/models/2280071-leopard-2-a7-main-battle-tank-movable-cannon-1-35"
@@ -1194,7 +1222,7 @@ export const kits: Kit[] = [
     "description": "The long-barrelled Panzer IV Ausf. G in 1/35.",
     "printTimeHours": 10.2,
     "filamentGrams": 186,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/USa774995f2434a5/hy0ocvwg3s/design/448fe452a8582cc8.jpg",
     "url": "https://makerworld.com/en/models/2758847-panzer-iv-tank-ausf-g-1-35-scale-pz-kpfw-iv"
@@ -1208,7 +1236,7 @@ export const kits: Kit[] = [
     "description": "The Panzer IV Ausf. H in 1/35, with armoured side skirts around the hull and turret.",
     "printTimeHours": 11.4,
     "filamentGrams": 211,
-    "colours": 2,
+    "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US2be4a28abb6838/design/49f0cb034e9a4669.jpg",
     "url": "https://makerworld.com/en/models/2789649-panzer-iv-tank-ausf-h-with-side-skirts-1-35-scale"
@@ -1222,7 +1250,7 @@ export const kits: Kit[] = [
     "description": "The Maus in 1/35, the heaviest fully enclosed tank ever built.",
     "printTimeHours": 28.8,
     "filamentGrams": 589,
-    "colours": 2,
+    "colours": ["Khaki", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US8ef98cd97a3d41/design/fd21715840f252bb.jpg",
     "url": "https://makerworld.com/en/models/2951693-panzer-viii-maus-super-heavy-tank-1-35-scale"
@@ -1236,7 +1264,7 @@ export const kits: Kit[] = [
     "description": "A remastered Tiger I in 1/35, with rolling wheels, a movable gun barrel and high-detail tracks.",
     "printTimeHours": 18.4,
     "filamentGrams": 358,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US1ca1e6cbe5f3a1/t4bcf5ur2n/design/51cb6cc29d35ed8d.jpeg",
     "url": "https://makerworld.com/en/models/2552347-tiger-i-ausf-e-heavy-tank-remastered-1-35-scale"
@@ -1250,7 +1278,7 @@ export const kits: Kit[] = [
     "description": "The Tiger I heavy tank in 1/35, in a simpler version that is easy to assemble.",
     "printTimeHours": 17.6,
     "filamentGrams": 350,
-    "colours": 2,
+    "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/890307552/USe0d9a11d6e9abd/egnmoifq13/design/2025-09-19_4f445ee0d0f41.jpeg",
     "url": "https://makerworld.com/en/models/1512740-tiger-i-heavy-tank-1-35-easy-to-print-and-assemble"
@@ -1262,7 +1290,6 @@ export const kitGroups: KitGroup[] = ["Aircraft", "Military", "Cars & Trucks", "
 export function getKit(slug: string): Kit | undefined {
   return kits.find((k) => k.slug === slug);
 }
-
 
 /** Price in INR, from the kit's filament weight and print time. See src/lib/print-cost.ts for the rates. */
 export function kitPrice(kit: Kit): number {
