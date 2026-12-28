@@ -4,18 +4,21 @@
  * MakerWorld has no size field, so every entry records where its figure comes from:
  * - "stated":   given by the designer or the print profile's author on the model's MakerWorld page
  * - "scale":    worked out from the stated scale and the real vehicle's published dimensions (approximate)
+ * - "file":     measured from the 3MF of the default print profile
+ * - "photo":    scaled from a part measured in the 3MF against the designer's photo of the finished model
  * - "buyers":   measured by people who printed it, in the model's MakerWorld comments
  *
- * Kits that aren't listed have no reliable size yet. Leave them out rather than guessing; the page hides the
- * row. To add one, measure the assembled print (or the model in Bambu Studio) and use basis "stated".
+ * Leave a kit out rather than guessing; the page hides the row when there is no entry.
  */
 export interface KitSize {
-  /** Assembled size in cm, e.g. "13.4 × 6 × 3.5 cm". Absent when only the scale is known. */
+  /** Size in cm, e.g. "13.4 × 6 × 3.5 cm". Assembled unless `card` is set. Absent when only the scale is known. */
   size?: string;
   /** What the figures in `size` are, e.g. "L × W × H" */
   axes?: string;
+  /** The size is of the flat kit card, before the parts are snipped out */
+  card?: boolean;
   scale?: string;
-  basis: "stated" | "scale" | "buyers";
+  basis: "stated" | "scale" | "file" | "photo" | "buyers";
 }
 
 const LWH = "L × W × H";
@@ -44,6 +47,30 @@ export const kitSizes: Record<string, KitSize> = {
   "037-rally-inspired-kit-card-1-32": { size: "12.2 × 5.8 × 3.9 cm", axes: LWH, scale: "1:32", basis: "scale" }, // 3.915 × 1.85 × 1.245 m
   "037-inspired-kit-card-1-32-scale": { size: "12.2 × 5.8 × 3.9 cm", axes: LWH, scale: "1:32", basis: "scale" }, // 3.915 × 1.85 × 1.245 m
   "halo-warthog-kit-card": { size: "25 × 12.5 cm", axes: "L × W", scale: "1:24", basis: "scale" }, // 6 × 3 m
+
+  // Fuselage length measured in the file (Su-57: one-piece body with wings)
+  "b-29-plane-kit-card": { size: "20.9 cm", axes: "length", basis: "file" },
+  "hc-130-uscg-plane-kit-card": { size: "20.3 cm", axes: "length", basis: "file" },
+  "c-130j-fat-albert-plane-kit-card": { size: "20.3 cm", axes: "length", basis: "file" },
+  "v-22-tiltrotor-kit-card": { size: "20.3 cm", axes: "length", basis: "file" },
+  "ch-47-chinook-helicopter-kit-card": { size: "20.6 cm", axes: "fuselage length", basis: "file" },
+  "b-17-flying-fortress-plane-kit-card": { size: "18.5 cm", axes: "length", basis: "file" },
+  "supermarine-spitfire-plane-kit-card": { size: "13.7 cm", axes: "length", basis: "file" },
+  "su-57-felon-plane-kit-card": { size: "20.1 × 14.3 cm", axes: "L × wingspan", basis: "file" },
+
+  // Framed kits: outer size of the card in the file
+  "mig-29-fulcrum-plane-kit-card": { size: "21.7 × 19.4 cm", card: true, basis: "file" },
+  "f-14-tomcat-plane-kit-card": { size: "22.1 × 21.6 cm", card: true, basis: "file" },
+  "sr-71-plane-kit-card": { size: "17.4 × 13.3 cm", card: true, basis: "file" },
+  "stegosaurus-3d-puzzle-kit-card": { size: "15.8 × 11.9 cm", axes: "each of 2 cards", card: true, basis: "file" },
+  "bm4-tactical-mini-shotgun-kit-card": { size: "13.4 × 8 cm", card: true, basis: "file" },
+  "mini-evo-kit-card": { size: "9.7 × 6 cm", card: true, basis: "file" },
+  "grenade-launcher-kit-card": { size: "11.6 × 6.4 cm", card: true, basis: "file" },
+  "heavy-transport-series-2-3-tube-transport-kitcard": { size: "22 × 15.7 cm", card: true, basis: "file" },
+  "video-game-kit-card": { size: "17.4 × 14.2 cm", card: true, basis: "file" },
+
+  // Torso (45.7 mm wide, 51.8 mm tall) and hips (40 mm wide) from the file, scaled against the front photo: 13.5 to 14.3 cm
+  "transformers-bruticus-set": { size: "14 cm", axes: "height", basis: "photo" },
 
   // Two buyers: "about 4 inches long by 2 inches", and 19 cm long when printed at 200%
   "formula-1-kit-card": { size: "9.5 × 5 cm", axes: "L × W", basis: "buyers" },
