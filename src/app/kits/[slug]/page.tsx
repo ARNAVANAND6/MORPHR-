@@ -2,8 +2,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getKit, kitDisplayGrams, kitPrice, kitProduct, kits } from "@/lib/kits";
 import { kitSizes } from "@/lib/kit-sizes";
+import { kitGallery } from "@/lib/kit-photos";
 import { AddToCart } from "@/components/AddToCart";
 import { formatINR } from "@/lib/format";
+import { KitGallery } from "@/components/KitGallery";
 import { KitCard } from "@/components/KitCard";
 import { SplitTitle } from "@/components/Title";
 
@@ -22,6 +24,7 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
   const kit = getKit(slug);
   if (!kit) notFound();
   const size = kitSizes[kit.slug];
+  const photos = kitGallery(kit);
   const more = kits.filter((k) => k.group === kit.group && k.slug !== kit.slug).slice(0, 3);
 
   return (
@@ -32,10 +35,8 @@ export default async function KitPage({ params }: { params: Promise<{ slug: stri
         </p>
         <div className="pdp">
           <div className="pdp-art">
-            <div className="kit-hero">
-              <img src={kit.image} alt={kit.name} referrerPolicy="no-referrer" />
-            </div>
-            <p className="muted small">Photo: {kit.designer}</p>
+            <KitGallery key={kit.slug} name={kit.name} photos={photos} />
+            <p className="muted small">{photos.length > 1 ? "Photos" : "Photo"}: {kit.designer}</p>
           </div>
           <div className="pdp-info">
             <span className="card-cat">{kit.group}</span>
