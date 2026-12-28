@@ -9,9 +9,10 @@
  * Each kit is turned into a store Product by kitProduct(), so cart pricing, Razorpay and Shiprocket
  * all run through the same server-side code as the rest of the catalog. Cart slugs are "kit-<slug>".
  * Most kits print without an AMS or need few filament changes. These need many, and the owner chose to keep them:
- * X-Wing, Halo Warthog, Normandy SR2, 037 Rally, Heavy Transport 1/3, Army Truck and M2A1 Half-Track.
+ * X-Wing, Normandy SR2, 037 Rally, Heavy Transport 1/3, Army Truck and M2A1 Half-Track.
  * Filament grams and print time are MakerWorld's figures for the default print profile, or for a non-AMS profile
- * where the default needs an AMS.
+ * where the default needs an AMS. Where a print file repeats the kit with and without its frame, only one framed
+ * copy is counted.
  */
 import { retailPrice } from "./print-cost";
 import type { Product } from "./products";
@@ -389,28 +390,14 @@ export const kits: Kit[] = [
     "url": "https://makerworld.com/en/models/1730138-sherman-m4a4-kitcard"
   },
   {
-    "slug": "halo-warthog-kit-card",
-    "sku": "MK-027",
-    "name": "Halo Warthog Kit Card",
-    "designer": "Galactic Armory",
-    "group": "Sci-fi & Fun",
-    "description": "A 1:24 scale Halo Warthog with working suspension and a rotating chaingun turret, in full colour.",
-    "printTimeHours": 46.5,
-    "filamentGrams": 878,
-    "colours": ["Army green", "Black", "Light grey", "Orange"],
-    "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USf4c33b35c0034e/design/8770de15030729d9.jpg",
-    "url": "https://makerworld.com/en/models/3519191-halo-warthog-kit-card"
-  },
-  {
     "slug": "m2a1-half-track-kit-card-1-64-scale",
     "sku": "MK-028",
     "name": "M2A1 Half-Track Kit Card 1:64 Scale",
     "designer": "reneeceldesigns",
     "group": "Military",
     "description": "A snap-together 1:64 scale M2A1 half-track kit card in four colours.",
-    "printTimeHours": 12.6,
-    "filamentGrams": 158,
+    "printTimeHours": 4.4,
+    "filamentGrams": 53,
     "colours": ["Army green", "Black", "Blue", "Grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USc82b168accfe36/design/2025-05-29_f6804d7f1c659.jpg",
@@ -423,8 +410,8 @@ export const kits: Kit[] = [
     "designer": "Galactic Armory",
     "group": "Sci-fi & Fun",
     "description": "A desk-sized 1:60 scale X-Wing kit card in full colour, with wings that open and close.",
-    "printTimeHours": 17.4,
-    "filamentGrams": 295,
+    "printTimeHours": 8.9,
+    "filamentGrams": 151,
     "colours": ["White", "Dark grey", "Red"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US7e691af03593cd/design/2025-08-15_d0b4c8cd4e4d98.png",
@@ -521,8 +508,8 @@ export const kits: Kit[] = [
     "designer": "Galactic Armory",
     "group": "Sci-fi & Fun",
     "description": "Build your own Normandy SR2 from Mass Effect with this 1:1000 scale snap-fit kit card in full colour.",
-    "printTimeHours": 9.0,
-    "filamentGrams": 107,
+    "printTimeHours": 4.7,
+    "filamentGrams": 57,
     "colours": ["Black", "White", "Bright blue"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USab65d08f01f95d/design/586798bfced25c59.jpg",
@@ -577,8 +564,8 @@ export const kits: Kit[] = [
     "designer": "Willi 3D",
     "group": "Sci-fi & Fun",
     "description": "A kit card of a Star Wars DT-series Sentry Droid. A great gift for friends who love the galaxy far, far away.",
-    "printTimeHours": 5.0,
-    "filamentGrams": 55,
+    "printTimeHours": 2.7,
+    "filamentGrams": 30,
     "colours": ["Blue", "Light grey"],
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US537dccb364ce61/design/2024-11-25_9a332602b89b.jpg",

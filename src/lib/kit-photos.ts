@@ -708,13 +708,6 @@ const extraPhotos: Record<string, string[]> = {
     "fd664568e64cef03.jpg",
     "a49fbc282711b46a.jpg",
   ],
-  "halo-warthog-kit-card": [
-    "d97a2d9274ba1dcd.jpg",
-    "c3f796e7ac00f2cc.jpg",
-    "2b7a46193cfdb86e.jpg",
-    "4af0045e57b3d12f.jpg",
-    "b6b38c8231ba163b.jpg",
-  ],
   "m2a1-half-track-kit-card-1-64-scale": [
     "2025-05-29_14a34aeba19f8.jpg",
     "2025-05-29_ea26fd868cf45.jpg",
