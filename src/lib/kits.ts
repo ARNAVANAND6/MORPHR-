@@ -8,8 +8,8 @@
  *
  * Each kit is turned into a store Product by kitProduct(), so cart pricing, Razorpay and Shiprocket
  * all run through the same server-side code as the rest of the catalog. Cart slugs are "kit-<slug>".
- * Kits that need a great many filament changes are left out. The rest print without an AMS, need only a modest number
- * of changes, or have details that can be painted or covered with a sticker.
+ * Most kits print without an AMS or need few filament changes. These need many, and the owner chose to keep them:
+ * X-Wing, Halo Warthog, Normandy SR2, 037 Rally, Heavy Transport 1/3, Army Truck and M2A1 Half-Track.
  * Filament grams and print time are MakerWorld's figures for the default print profile, or for a non-AMS profile
  * where the default needs an AMS.
  */
@@ -32,6 +32,7 @@ export const kitColours = {
   "Green": "#3fae49",
   "Turquoise": "#6fcfc0",
   "Blue": "#375172",
+  "Bright blue": "#2850e0",
   "Navy blue": "#042f56",
   "Yellow": "#f2c94c",
   "Gold": "#e5b03d",
@@ -304,6 +305,20 @@ export const kits: Kit[] = [
     "url": "https://makerworld.com/en/models/1439243-v-22-tiltrotor-kit-card"
   },
   {
+    "slug": "heavy-transport-series-1-3-lowbed-truck-kit-card",
+    "sku": "MK-021",
+    "name": "Heavy Transport SERIES 1/3 Lowbed Truck KIT CARD",
+    "designer": "TobiDeve",
+    "group": "Cars & Trucks",
+    "description": "The first entry in the Heavy Transport kit card series: a stylised lowbed truck built for hauling oversized machines, vehicles and construction equipment.",
+    "printTimeHours": 8.7,
+    "filamentGrams": 139,
+    "colours": ["Yellow", "Black", "Dark grey", "White"],
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USfa736e0bebdfe6/design/2025-05-27_990bf507adaf88.png",
+    "url": "https://makerworld.com/en/models/1458957-heavy-transport-series-1-3-lowbed-truck-kit-card"
+  },
+  {
     "slug": "beta-montecarlo-group-5-inspired-kitcard-1-32",
     "sku": "MK-022",
     "name": "Beta Montecarlo Group 5 Inspired kitcard 1/32",
@@ -330,6 +345,20 @@ export const kits: Kit[] = [
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/US7806938dd95ed0/design/2420657f1f23f079.jpg",
     "url": "https://makerworld.com/en/models/2544543-ch-47-chinook-helicopter-kit-card"
+  },
+  {
+    "slug": "037-rally-inspired-kit-card-1-32",
+    "sku": "MK-024",
+    "name": "037 Rally inspired kit card 1/32",
+    "designer": "OxS49",
+    "group": "Cars & Trucks",
+    "description": "A 1/32 homage to the legendary 037 in rally trim. No glue or hardware, with spinning wheels and working suspension.",
+    "printTimeHours": 12.6,
+    "filamentGrams": 227,
+    "colours": ["White", "Black", "Light grey", "Red"],
+    "license": "MakerWorld Exclusive",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US83daf92da0af65/design/dd317b6ba4f03efa.png",
+    "url": "https://makerworld.com/en/models/2763973-037-rally-inspired-kit-card-1-32"
   },
   {
     "slug": "volvo-fh-16-750-truck-kit-card",
@@ -360,6 +389,48 @@ export const kits: Kit[] = [
     "url": "https://makerworld.com/en/models/1730138-sherman-m4a4-kitcard"
   },
   {
+    "slug": "halo-warthog-kit-card",
+    "sku": "MK-027",
+    "name": "Halo Warthog Kit Card",
+    "designer": "Galactic Armory",
+    "group": "Sci-fi & Fun",
+    "description": "A 1:24 scale Halo Warthog with working suspension and a rotating chaingun turret, in full colour.",
+    "printTimeHours": 46.5,
+    "filamentGrams": 878,
+    "colours": ["Army green", "Black", "Light grey", "Orange"],
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USf4c33b35c0034e/design/8770de15030729d9.jpg",
+    "url": "https://makerworld.com/en/models/3519191-halo-warthog-kit-card"
+  },
+  {
+    "slug": "m2a1-half-track-kit-card-1-64-scale",
+    "sku": "MK-028",
+    "name": "M2A1 Half-Track Kit Card 1:64 Scale",
+    "designer": "reneeceldesigns",
+    "group": "Military",
+    "description": "A snap-together 1:64 scale M2A1 half-track kit card in four colours.",
+    "printTimeHours": 12.6,
+    "filamentGrams": 158,
+    "colours": ["Army green", "Black", "Blue", "Grey"],
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USc82b168accfe36/design/2025-05-29_f6804d7f1c659.jpg",
+    "url": "https://makerworld.com/en/models/1467384-m2a1-half-track-kit-card-1-64-scale"
+  },
+  {
+    "slug": "x-wing-kit-card",
+    "sku": "MK-029",
+    "name": "X-Wing Kit Card",
+    "designer": "Galactic Armory",
+    "group": "Sci-fi & Fun",
+    "description": "A desk-sized 1:60 scale X-Wing kit card in full colour, with wings that open and close.",
+    "printTimeHours": 17.4,
+    "filamentGrams": 295,
+    "colours": ["White", "Dark grey", "Red"],
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US7e691af03593cd/design/2025-08-15_d0b4c8cd4e4d98.png",
+    "url": "https://makerworld.com/en/models/1702633-x-wing-kit-card"
+  },
+  {
     "slug": "037-inspired-kit-card-1-32-scale",
     "sku": "MK-030",
     "name": "037 Inspired Kit Card 1/32 scale",
@@ -386,6 +457,20 @@ export const kits: Kit[] = [
     "license": "Standard Community Use",
     "image": "https://makerworld.bblmw.com/makerworld/model/US4fede6a22a9c48/design/26c06002fa026a34.jpg",
     "url": "https://makerworld.com/en/models/3153171-oshkosh-mtvr-6x6-kit-card-1-35"
+  },
+  {
+    "slug": "army-truck-kit-card",
+    "sku": "MK-032",
+    "name": "Army Truck Kit Card",
+    "designer": "agepbiz",
+    "group": "Military",
+    "description": "A 1:64 print-in-place army truck kit card with a canvas roof. Snip the parts free with flush cutters and assemble. Single-colour and multicolour versions.",
+    "printTimeHours": 11.4,
+    "filamentGrams": 146,
+    "colours": ["Army green", "Black", "Khaki"],
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US869b724b8fcdd8/design/2025-03-14_487305920178e.jpg",
+    "url": "https://makerworld.com/en/models/1209795-army-truck-kit-card"
   },
   {
     "slug": "hot-rod-kit-card-no-ams",
@@ -428,6 +513,20 @@ export const kits: Kit[] = [
     "license": "Standard Digital File",
     "image": "https://makerworld.bblmw.com/makerworld/model/USeb5f999aed48a4/design/2025-02-27_d5938aa4f9edb.gif",
     "url": "https://makerworld.com/en/models/1156265-f-14-tomcat-plane-kit-card"
+  },
+  {
+    "slug": "normandy-sr2-kit-card",
+    "sku": "MK-039",
+    "name": "Normandy SR2 Kit Card",
+    "designer": "Galactic Armory",
+    "group": "Sci-fi & Fun",
+    "description": "Build your own Normandy SR2 from Mass Effect with this 1:1000 scale snap-fit kit card in full colour.",
+    "printTimeHours": 9.0,
+    "filamentGrams": 107,
+    "colours": ["Black", "White", "Bright blue"],
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USab65d08f01f95d/design/586798bfced25c59.jpg",
+    "url": "https://makerworld.com/en/models/3563836-normandy-sr2-kit-card"
   },
   {
     "slug": "f40-inspired-kit-card-1-32-scale",

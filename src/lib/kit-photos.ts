@@ -694,6 +694,50 @@ const extraPhotos: Record<string, string[]> = {
     "2025-06-12_0851542136732.jpg",
     "2025-11-13_051619c5c6c368.jpeg",
   ],
+  "heavy-transport-series-1-3-lowbed-truck-kit-card": [
+    "2025-05-27_85c7be56e1cc58.png",
+    "2025-05-27_d8f864d506f368.png",
+    "2025-05-27_8d13eda058331.png",
+  ],
+  "037-rally-inspired-kit-card-1-32": [
+    "25d1ccbb3a12dc04.jpg",
+    "78a7f5674bdffc00.jpg",
+    "43f29996a26fcdf2.jpg",
+    "9f20efc2819cb571.jpg",
+    "95b46fdaf9ca83cb.jpg",
+    "fd664568e64cef03.jpg",
+    "a49fbc282711b46a.jpg",
+  ],
+  "halo-warthog-kit-card": [
+    "d97a2d9274ba1dcd.jpg",
+    "c3f796e7ac00f2cc.jpg",
+    "2b7a46193cfdb86e.jpg",
+    "4af0045e57b3d12f.jpg",
+    "b6b38c8231ba163b.jpg",
+  ],
+  "m2a1-half-track-kit-card-1-64-scale": [
+    "2025-05-29_14a34aeba19f8.jpg",
+    "2025-05-29_ea26fd868cf45.jpg",
+    "2025-05-29_e82a2ac44fe1c8.jpg",
+    "2025-05-29_50920deb04638.jpg",
+    "2025-05-29_7da02dd52a6bd8.jpg",
+  ],
+  "x-wing-kit-card": [
+    "2025-08-15_7d28c773309fb.png",
+    "2025-08-15_3ba84b7ce79378.png",
+    "2025-08-15_b968d9402327d8.jpg",
+  ],
+  "army-truck-kit-card": [
+    "2025-03-14_bac5c5f2a43cb.jpg",
+    "2025-03-20_616d4405570eb.jpg",
+  ],
+  "normandy-sr2-kit-card": [
+    "464691b9dd4d4422.jpg",
+    "e91fcb8cca717660.jpg",
+    "0180a4090b2c9698.jpg",
+    "7fb1613c224e3499.jpg",
+    "4efbcebb7eb09063.jpg",
+  ],
 };
 
 /** Every photo of a kit, cover first. */

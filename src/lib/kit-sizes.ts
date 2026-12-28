@@ -128,4 +128,11 @@ export const kitSizes: Record<string, KitSize> = {
   "panzer-viii-maus-super-heavy-tank-1-35-scale": { size: "30.5 × 10.6 × 10.4 cm", axes: "L (gun forward) × W × H", scale: "1:35", basis: "scale" }, // 10.69 × 3.71 × 3.63 m
   "tiger-i-ausf-e-heavy-tank-remastered-1-35-scale": { size: "24.1 × 10.2 × 8.6 cm", axes: "L (gun forward) × W × H", scale: "1:35", basis: "scale" }, // 8.45 × 3.56 × 3 m
   "tiger-i-heavy-tank-1-35-easy-to-print-and-assemble": { size: "24.1 × 10.2 × 8.6 cm", axes: "L (gun forward) × W × H", scale: "1:35", basis: "scale" }, // 8.45 × 3.56 × 3 m
+  "heavy-transport-series-1-3-lowbed-truck-kit-card": { size: "18.6 × 13 cm", card: true, scale: "1:87", basis: "file" },
+  "037-rally-inspired-kit-card-1-32": { size: "12.2 × 5.8 × 3.9 cm", axes: LWH, scale: "1:32", basis: "scale" }, // 3.915 × 1.85 × 1.245 m
+  "halo-warthog-kit-card": { size: "25 × 12.5 cm", axes: "L × W", scale: "1:24", basis: "scale" }, // 6 × 3 m
+  "m2a1-half-track-kit-card-1-64-scale": { size: "9.6 × 3.5 × 4.2 cm", axes: LWH, scale: "1:64", basis: "scale" }, // 6.14 × 2.22 × 2.69 m
+  "x-wing-kit-card": { size: "19.3 cm", axes: "body length", scale: "1:60", basis: "file" },
+  "army-truck-kit-card": { size: "16 × 12.1 cm", card: true, scale: "1:64", basis: "file" },
+  "normandy-sr2-kit-card": { size: "15.7 cm", axes: "body length", scale: "1:1000", basis: "file" },
 };
