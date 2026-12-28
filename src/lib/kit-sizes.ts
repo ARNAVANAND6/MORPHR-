@@ -41,15 +41,21 @@ export const kitSizes: Record<string, KitSize> = {
   "defender-90-kit-card-1-32": { size: "12.1 × 5.6 × 6.3 cm", axes: LWH, scale: "1:32", basis: "scale" }, // 3.88 × 1.79 × ~2.01 m
   "288-gto-inspired-1-32-kit-card": { size: "13.4 × 6 × 3.5 cm", axes: LWH, scale: "1:32", basis: "scale" }, // 4.29 × 1.91 × 1.12 m
   "f40-inspired-kit-card-1-32-scale": { size: "13.8 × 6.2 × 3.5 cm", axes: LWH, scale: "1:32", basis: "scale" }, // 4.43 × 1.97 × 1.124 m
+  "beta-montecarlo-group-5-inspired-kitcard-1-32": { size: "14.4 × 6.2 × 3.4 cm", axes: LWH, scale: "1:32", basis: "scale" }, // 4.6 × 1.99 × 1.1 m
   "037-inspired-kit-card-1-32-scale": { size: "12.2 × 5.8 × 3.9 cm", axes: LWH, scale: "1:32", basis: "scale" }, // 3.915 × 1.85 × 1.245 m
 
   // Fuselage length measured in the file (Su-57: one-piece body with wings)
+  "b-29-plane-kit-card": { size: "20.9 cm", axes: "length", basis: "file" },
   "v-22-tiltrotor-kit-card": { size: "20.3 cm", axes: "length", basis: "file" },
   "ch-47-chinook-helicopter-kit-card": { size: "20.6 cm", axes: "fuselage length", basis: "file" },
+  "b-17-flying-fortress-plane-kit-card": { size: "18.5 cm", axes: "length", basis: "file" },
 
   // Framed kits: outer size of the card in the file
+  "sr-71-plane-kit-card": { size: "17.4 × 13.3 cm", card: true, basis: "file" },
   "stegosaurus-3d-puzzle-kit-card": { size: "15.8 × 11.9 cm", axes: "each of 2 cards", card: true, basis: "file" },
   "bm4-tactical-mini-shotgun-kit-card": { size: "13.4 × 8 cm", card: true, basis: "file" },
+  "mini-evo-kit-card": { size: "9.7 × 6 cm", card: true, basis: "file" },
+  "grenade-launcher-kit-card": { size: "11.6 × 6.4 cm", card: true, basis: "file" },
   "video-game-kit-card": { size: "17.4 × 14.2 cm", card: true, basis: "file" },
 
   // Torso (45.7 mm wide, 51.8 mm tall) and hips (40 mm wide) from the file, scaled against the front photo: 13.5 to 14.3 cm

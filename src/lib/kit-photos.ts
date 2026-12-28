@@ -20,8 +20,22 @@ const extraPhotos: Record<string, string[]> = {
     "2025-06-12_c1bf8056e3ea58.png",
     "2025-06-12_511957606bd938.png",
   ],
+  "mini-evo-kit-card": [
+    "d3fdbb0d596b0461.jpg",
+    "b23d2b51227ca227.jpg",
+    "ce5ec045c2aafc01.jpg",
+  ],
+  "b-29-plane-kit-card": [
+    "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/1b7d94d1cf914055.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/0b77dcb648b4d881.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/bcbba1d4dd8fe066.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/2036ac64c1d91901.jpg",
+  ],
   "sr-71-plane-kit-card": [
-    "https://makerworld.bblmw.com/makerworld/model/USc5210d53895b23/444463355/instance/2025-10-18_0840e71d78b368.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc5210d53895b23/bcvy715v3j/design/9c9b477e0ab0e835.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc5210d53895b23/bcvy715v3j/design/ee22230723043203.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc5210d53895b23/bcvy715v3j/design/5fdc3e3943833a4c.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc5210d53895b23/bcvy715v3j/design/50c24ae74a20de12.jpg",
   ],
   "sherman-m4a1-medium-tank-united-states-army-1-35": [
     "4f5b0819572f5f04.jpg",
@@ -50,6 +64,11 @@ const extraPhotos: Record<string, string[]> = {
     "2024-03-23_386c7dff4d853.jpg",
     "2024-03-17_778bf3637e422.jpg",
     "2024-03-21_a9fe715f93027.jpeg",
+  ],
+  "grenade-launcher-kit-card": [
+    "a6a118184cebe2e6.jpg",
+    "e758bde8de814ba1.jpg",
+    "a9c709264d7e8b84.jpg",
   ],
   "defender-90-kit-card-1-32": [
     "7814baafb2e0c708.jpg",
@@ -85,6 +104,15 @@ const extraPhotos: Record<string, string[]> = {
     "https://makerworld.bblmw.com/makerworld/model/1333957998/US2cfe084f1430a1/7naci4ehfy/design/accbd5ee14f1b7be.jpg",
     "https://makerworld.bblmw.com/makerworld/model/1333957998/US2cfe084f1430a1/7naci4ehfy/design/c6dd0a2f558c5435.jpg",
   ],
+  "beta-montecarlo-group-5-inspired-kitcard-1-32": [
+    "2449f28b2d88979c.jpg",
+    "8bcae7de4f5db876.jpg",
+    "516fbdc4bd2bb158.jpg",
+    "e0c58774e5d10017.jpg",
+    "21374b15f27681cd.jpg",
+    "0ae57fab66d0d64d.jpg",
+    "97a502dd3b827bda.jpg",
+  ],
   "ch-47-chinook-helicopter-kit-card": [
     "https://makerworld.bblmw.com/makerworld/model/1333957998/US7806938dd95ed0/dykgf2bvaq/design/13b065614963ad19.jpg",
     "https://makerworld.bblmw.com/makerworld/model/1333957998/US7806938dd95ed0/dykgf2bvaq/design/4bf2301e0fb01a65.jpg",
@@ -117,6 +145,13 @@ const extraPhotos: Record<string, string[]> = {
     "fcb243fb6ba2ab22.jpg",
     "61e1f98b30638dc1.jpg",
     "623284e10a7b400b.jpg",
+  ],
+  "b-17-flying-fortress-plane-kit-card": [
+    "2025-07-24_e4e4e879510098.jpg",
+    "2025-07-24_c0b222b54b9f58.jpg",
+    "2025-07-24_82e986805a96f.jpg",
+    "2025-07-24_18fe2696418de.jpg",
+    "2025-07-24_d1374f290249f8.jpg",
   ],
   "f-14-tomcat-plane-kit-card": [
     "2025-02-27_e0465ae489623.jpg",

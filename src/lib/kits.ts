@@ -8,8 +8,8 @@
  *
  * Each kit is turned into a store Product by kitProduct(), so cart pricing, Razorpay and Shiprocket
  * all run through the same server-side code as the rest of the catalog. Cart slugs are "kit-<slug>".
- * Every kit can be printed without an AMS: its print files use one colour per plate, or its parts are single-colour
- * apart from small windows and markings that a sticker can cover.
+ * Kits that need a great many filament changes are left out. The rest print without an AMS, need only a modest number
+ * of changes, or have details that can be painted or covered with a sticker.
  * Filament grams and print time are MakerWorld's figures for the default print profile, or for a non-AMS profile
  * where the default needs an AMS.
  */
@@ -66,6 +66,20 @@ export const kits: Kit[] = [
     "url": "https://makerworld.com/en/models/3614279-bm4-tactical-mini-shotgun-kit-card"
   },
   {
+    "slug": "mini-evo-kit-card",
+    "sku": "MK-004",
+    "name": "Mini Evo Kit Card",
+    "designer": "Kaniel.Design",
+    "group": "Military",
+    "description": "Inspired by compact submachine gun designs, the Mini EVO captures a distinctive silhouette in a miniature, collectible kit card. Designed from scratch to print in PLA with two colours.",
+    "printTimeHours": 5.6,
+    "filamentGrams": 75,
+    "colours": 2,
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US4df7f160aa7341/design/ba213947392af228.png",
+    "url": "https://makerworld.com/en/models/3429107-mini-evo-kit-card"
+  },
+  {
     "slug": "m2-browning-kit-card",
     "sku": "MK-005",
     "name": "M2 Browning Kit Card",
@@ -80,17 +94,31 @@ export const kits: Kit[] = [
     "url": "https://makerworld.com/en/models/3587272-m2-browning-kit-card"
   },
   {
+    "slug": "b-29-plane-kit-card",
+    "sku": "MK-006",
+    "name": "B-29 Plane Kit Card",
+    "designer": "planes01",
+    "group": "Aircraft",
+    "description": "A B-29 Superfortress kit card for aviation fans who want to build and display their aircraft. Comes with or without a frame; the engines are colour-coded for easy assembly.",
+    "printTimeHours": 6.6,
+    "filamentGrams": 133,
+    "colours": 4,
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US539503e822fa87/design/2025-07-30_02d3f5d7b2391.jpg",
+    "url": "https://makerworld.com/en/models/1653693-b-29-plane-kit-card"
+  },
+  {
     "slug": "sr-71-plane-kit-card",
     "sku": "MK-007",
     "name": "SR-71 Plane Kit Card",
     "designer": "planes01",
     "group": "Aircraft",
-    "description": "An SR-71 Blackbird kit for aviation fans who want to build and display their aircraft. The plane is printed in one colour, with a stand in a second colour.",
-    "printTimeHours": 4.5,
-    "filamentGrams": 72,
-    "colours": 2,
+    "description": "An SR-71 Blackbird kit card for aviation fans who want to build and display their aircraft. Available as a small or large kit, with or without a frame.",
+    "printTimeHours": 3.2,
+    "filamentGrams": 56,
+    "colours": 4,
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USc5210d53895b23/444463355/instance/2025-10-18_3e0def5185d9d8.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USc5210d53895b23/design/2024-02-22_67a70a019bbf2.jpg",
     "url": "https://makerworld.com/en/models/199176-sr-71-plane-kit-card"
   },
   {
@@ -148,6 +176,20 @@ export const kits: Kit[] = [
     "license": "CC BY-NC-SA",
     "image": "https://makerworld.bblmw.com/makerworld/model/USa7ccb9fa3511fc/design/2024-03-23_2f3d784454316.png",
     "url": "https://makerworld.com/en/models/376939-delorean-dmc-12-back-to-the-future-kit-card"
+  },
+  {
+    "slug": "grenade-launcher-kit-card",
+    "sku": "MK-013",
+    "name": "Grenade Launcher Kit Card",
+    "designer": "Kaniel.Design",
+    "group": "Military",
+    "description": "An iconic grenade launcher silhouette turned into a kit card. Designed from scratch to print in PLA with two colours.",
+    "printTimeHours": 8.0,
+    "filamentGrams": 105,
+    "colours": 2,
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US30f8cd8f15eb6d/design/fcbb3eeaaacb534a.png",
+    "url": "https://makerworld.com/en/models/3417766-grenade-launcher-kit-card"
   },
   {
     "slug": "defender-90-kit-card-1-32",
@@ -234,6 +276,20 @@ export const kits: Kit[] = [
     "url": "https://makerworld.com/en/models/1439243-v-22-tiltrotor-kit-card"
   },
   {
+    "slug": "beta-montecarlo-group-5-inspired-kitcard-1-32",
+    "sku": "MK-022",
+    "name": "Beta Montecarlo Group 5 Inspired kitcard 1/32",
+    "designer": "OxS49",
+    "group": "Cars & Trucks",
+    "description": "A 1/32 kit card inspired by the Beta Montecarlo Turbo Group 5 race car, made as a yearly Le Mans tribute.",
+    "printTimeHours": 7.8,
+    "filamentGrams": 142,
+    "colours": 4,
+    "license": "MakerWorld Exclusive",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US3d187bc434f4df/design/32f770a63e321a81.png",
+    "url": "https://makerworld.com/en/models/2918433-beta-montecarlo-group-5-inspired-kitcard-1-32"
+  },
+  {
     "slug": "ch-47-chinook-helicopter-kit-card",
     "sku": "MK-023",
     "name": "CH-47 Chinook Helicopter Kit Card",
@@ -316,6 +372,20 @@ export const kits: Kit[] = [
     "license": "MakerWorld Exclusive",
     "image": "https://makerworld.bblmw.com/makerworld/model/USb9fc7722103358/design/d7ef8268b5298ea3.jpg",
     "url": "https://makerworld.com/en/models/2306664-hot-rod-kit-card-no-ams"
+  },
+  {
+    "slug": "b-17-flying-fortress-plane-kit-card",
+    "sku": "MK-034",
+    "name": "B-17 Flying Fortress Plane Kit Card",
+    "designer": "NoelHB",
+    "group": "Aircraft",
+    "description": "Step back into the skies of WWII with the legendary four-engine B-17 Flying Fortress, a symbol of Allied air power, as a kit card.",
+    "printTimeHours": 7.8,
+    "filamentGrams": 143,
+    "colours": 4,
+    "license": "Standard Digital File",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USd5149ebd2cd105/design/2025-07-24_5645aa8dc3ab48.jpg",
+    "url": "https://makerworld.com/en/models/1634582-b-17-flying-fortress-plane-kit-card"
   },
   {
     "slug": "f-14-tomcat-plane-kit-card",
