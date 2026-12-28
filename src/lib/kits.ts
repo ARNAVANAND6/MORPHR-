@@ -1,5 +1,5 @@
 /**
- * Card kits from the MakerWorld "sell" collection, sold as printed kits at ₹4 per gram of filament.
+ * Card kits from the MakerWorld "sell" collection, sold as printed kits priced from filament weight and print time.
  *
  * LICENCE WARNING: as of Dec 2026 none of these models' MakerWorld licences allows selling prints
  * (Standard Digital File, MakerWorld Exclusive, Community Use and CC BY-NC-SA all forbid it).
@@ -7,8 +7,9 @@
  *
  * Each kit is turned into a store Product by kitProduct(), so cart pricing, Razorpay and Shiprocket
  * all run through the same server-side code as the rest of the catalog. Cart slugs are "kit-<slug>".
- * Filament grams are MakerWorld's estimate for the designer's default print profile.
+ * Filament grams and print time are MakerWorld's figures for the designer's default print profile.
  */
+import { retailPrice } from "./print-cost";
 import type { Product } from "./products";
 
 export type KitGroup = "Aircraft" | "Military" | "Cars & Trucks" | "Sci-fi & Fun";
@@ -598,13 +599,9 @@ export function getKit(slug: string): Kit | undefined {
 }
 
 
-/** Price per gram of filament (INR). */
-export const PRICE_PER_GRAM = 4;
-
-/** Price in INR: filament weight × ₹4/g, then rounded up to the next price ending in 9 (412 → 419). */
+/** Price in INR, from the kit's filament weight and print time. See src/lib/print-cost.ts for the rates. */
 export function kitPrice(kit: Kit): number {
-  const raw = Math.round(kit.filamentGrams * PRICE_PER_GRAM);
-  return Math.ceil((raw + 1) / 10) * 10 - 1;
+  return retailPrice(kit.filamentGrams, kit.printTimeHours);
 }
 
 /** Filament weight for display, rounded to the nearest 10 g (minimum 10 g). Price uses the exact grams. */
