@@ -6,7 +6,7 @@ A Next.js storefront for selling 3D printed models in India, with **Razorpay** p
 
 ## Features
 
-- Catalog: 43 printed card kits (`src/lib/kits.ts`, priced at ₹4/g, ending in 9) plus the Articulated Dragon (`src/lib/products.ts`)
+- Catalog: 43 printed card kits (`src/lib/kits.ts`, priced from filament weight and print time using the rates in `src/lib/print-cost.ts`) plus the Articulated Dragon (`src/lib/products.ts`)
 - Product pages, cart (saved in the browser), checkout with Indian address + pincode validation
 - **Razorpay**: server-side order creation, Razorpay Checkout (UPI / cards / netbanking / wallets), HMAC signature verification, and a signed webhook as a backup
 - **Shiprocket**: API login with token caching, automatic order + shipment creation after payment, optional auto courier (AWB) assignment and pickup scheduling, pincode serviceability check at checkout, live tracking on the order page
