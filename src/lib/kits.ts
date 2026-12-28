@@ -57,10 +57,10 @@ export interface Kit {
   description: string;
   printTimeHours: number;
   filamentGrams: number;
-  /** Main colour first, matched to the cover photo (or to the print file for the one-colour versions). */
+  /** Main colour first, matched to the designer's cover photo (or to the print file for the one-colour versions). */
   colours: KitColour[];
   license: string;
-  /** Designer's cover photo, hosted by MakerWorld */
+  /** Main photo: a designer's photo, hosted by MakerWorld, that shows the whole model uncut. Cards show it at 4:3. */
   image: string;
   /** The model's MakerWorld page (free download) */
   url: string;
@@ -78,7 +78,7 @@ export const kits: Kit[] = [
     "filamentGrams": 72,
     "colours": ["Grey"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US138c9dc45dad93/design/2025-06-12_3ad15884fd9068.gif",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US138c9dc45dad93/design/2025-06-12_86e9ed648aaba8.png",
     "url": "https://makerworld.com/en/models/1511632-p51d-mustang-plane-kit-card"
   },
   {
@@ -134,7 +134,7 @@ export const kits: Kit[] = [
     "filamentGrams": 133,
     "colours": ["Light grey", "Black", "White", "Gold"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US539503e822fa87/design/2025-07-30_02d3f5d7b2391.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/0b77dcb648b4d881.jpg",
     "url": "https://makerworld.com/en/models/1653693-b-29-plane-kit-card"
   },
   {
@@ -148,7 +148,7 @@ export const kits: Kit[] = [
     "filamentGrams": 56,
     "colours": ["Black", "Light grey", "Dark grey", "Dark red"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USc5210d53895b23/design/2024-02-22_67a70a019bbf2.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/1333957998/USc5210d53895b23/bcvy715v3j/design/9c9b477e0ab0e835.jpg",
     "url": "https://makerworld.com/en/models/199176-sr-71-plane-kit-card"
   },
   {
@@ -162,7 +162,7 @@ export const kits: Kit[] = [
     "filamentGrams": 200,
     "colours": ["Army green", "Black", "Grey", "White"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US544a305b0ef7fb/design/b83236d441a84766.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US544a305b0ef7fb/design/4f5b0819572f5f04.jpg",
     "url": "https://makerworld.com/en/models/3233609-sherman-m4a1-medium-tank-united-states-army-1-35"
   },
   {
@@ -176,7 +176,7 @@ export const kits: Kit[] = [
     "filamentGrams": 362,
     "colours": ["Black", "Gold", "Red"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US4e9bbdf723e78f/design/e9b1f7a54f1de50b.png",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US4e9bbdf723e78f/design/daa81b3f0a6fb4f3.png",
     "url": "https://makerworld.com/en/models/2769576-u-2-dragon-lady-snapkit-masterbuilds"
   },
   {
@@ -204,7 +204,7 @@ export const kits: Kit[] = [
     "filamentGrams": 39,
     "colours": ["Light grey"],
     "license": "CC BY-NC-SA",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USa7ccb9fa3511fc/design/2024-03-23_2f3d784454316.png",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USa7ccb9fa3511fc/design/2024-03-23_386c7dff4d853.jpg",
     "url": "https://makerworld.com/en/models/376939-delorean-dmc-12-back-to-the-future-kit-card"
   },
   {
@@ -260,7 +260,7 @@ export const kits: Kit[] = [
     "filamentGrams": 904,
     "colours": ["White", "Black", "Red", "Grey", "Green"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USc8c830a7e23317/design/2025-09-04_65562343f6e5b.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USc8c830a7e23317/design/2025-09-04_dfaaba7060c4f.jpg",
     "url": "https://makerworld.com/en/models/1764079-mass-effect-1-m35-mako"
   },
   {
@@ -274,7 +274,7 @@ export const kits: Kit[] = [
     "filamentGrams": 178,
     "colours": ["Yellow", "Dark grey", "Black", "White"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US627f9bd7a56151/design/2025-05-27_35b19a7670b89.png",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US627f9bd7a56151/design/2025-05-27_d0b45c7e6837a8.png",
     "url": "https://makerworld.com/en/models/1458994-heavy-transport-series-2-3-tube-transport-kitcard"
   },
   {
@@ -302,7 +302,7 @@ export const kits: Kit[] = [
     "filamentGrams": 147,
     "colours": ["Dark grey", "Black", "Light grey"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US2cfe084f1430a1/design/2025-05-21_bd46458ea3a9e8.gif",
+    "image": "https://makerworld.bblmw.com/makerworld/model/1333957998/US2cfe084f1430a1/7naci4ehfy/design/b2d0290d49573112.jpg",
     "url": "https://makerworld.com/en/models/1439243-v-22-tiltrotor-kit-card"
   },
   {
@@ -316,7 +316,7 @@ export const kits: Kit[] = [
     "filamentGrams": 139,
     "colours": ["Yellow", "Black", "Dark grey", "White"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USfa736e0bebdfe6/design/2025-05-27_990bf507adaf88.png",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USfa736e0bebdfe6/design/2025-05-27_85c7be56e1cc58.png",
     "url": "https://makerworld.com/en/models/1458957-heavy-transport-series-1-3-lowbed-truck-kit-card"
   },
   {
@@ -344,7 +344,7 @@ export const kits: Kit[] = [
     "filamentGrams": 190,
     "colours": ["Army green", "Black", "Light grey"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US7806938dd95ed0/design/2420657f1f23f079.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/1333957998/US7806938dd95ed0/dykgf2bvaq/design/655eeee446e62780.jpg",
     "url": "https://makerworld.com/en/models/2544543-ch-47-chinook-helicopter-kit-card"
   },
   {
@@ -386,7 +386,7 @@ export const kits: Kit[] = [
     "filamentGrams": 52,
     "colours": ["Army green", "Brown"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US619a81edbdffbd/design/2025-08-24_7212fbc492649.png",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US619a81edbdffbd/design/2025-08-24_da8115b5dca43.png",
     "url": "https://makerworld.com/en/models/1730138-sherman-m4a4-kitcard"
   },
   {
@@ -414,7 +414,7 @@ export const kits: Kit[] = [
     "filamentGrams": 151,
     "colours": ["White", "Dark grey", "Red"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US7e691af03593cd/design/2025-08-15_d0b4c8cd4e4d98.png",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US7e691af03593cd/design/2025-08-15_7d28c773309fb.png",
     "url": "https://makerworld.com/en/models/1702633-x-wing-kit-card"
   },
   {
@@ -484,7 +484,7 @@ export const kits: Kit[] = [
     "filamentGrams": 143,
     "colours": ["Light grey", "Orange", "White", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USd5149ebd2cd105/design/2025-07-24_5645aa8dc3ab48.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USd5149ebd2cd105/design/2025-07-24_82e986805a96f.jpg",
     "url": "https://makerworld.com/en/models/1634582-b-17-flying-fortress-plane-kit-card"
   },
   {
@@ -498,7 +498,7 @@ export const kits: Kit[] = [
     "filamentGrams": 82,
     "colours": ["Grey"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USeb5f999aed48a4/design/2025-02-27_d5938aa4f9edb.gif",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USeb5f999aed48a4/design/2025-02-27_6509b72ccc612.jpg",
     "url": "https://makerworld.com/en/models/1156265-f-14-tomcat-plane-kit-card"
   },
   {
@@ -512,7 +512,7 @@ export const kits: Kit[] = [
     "filamentGrams": 57,
     "colours": ["Black", "White", "Bright blue"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USab65d08f01f95d/design/586798bfced25c59.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USab65d08f01f95d/design/464691b9dd4d4422.jpg",
     "url": "https://makerworld.com/en/models/3563836-normandy-sr2-kit-card"
   },
   {
@@ -540,7 +540,7 @@ export const kits: Kit[] = [
     "filamentGrams": 69,
     "colours": ["Light grey"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USa23d92a6173203/design/e6508bd352a9b396.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USa23d92a6173203/design/fb7e1b800196f450.jpg",
     "url": "https://makerworld.com/en/models/3286510-video-game-kit-card"
   },
   {
@@ -596,7 +596,7 @@ export const kits: Kit[] = [
     "filamentGrams": 188,
     "colours": ["Grey", "Red", "Black", "Yellow"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US377b187c453bbd/i457lkcan3/design/2025-10-08_c0f5061d46c3a.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US377b187c453bbd/i457lkcan3/design/26032c40d0ce62df.webp",
     "url": "https://makerworld.com/en/models/1866607-uss-perry-class-guided-missile-frigate-1-350-scale"
   },
   {
@@ -610,7 +610,7 @@ export const kits: Kit[] = [
     "filamentGrams": 291,
     "colours": ["Army green", "Grey", "Black", "Sand", "White"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US680d1e5266347e/design/2025-12-01_e9c47c94601dc.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US680d1e5266347e/design/2025-12-18_5efe22432f4da.jpg",
     "url": "https://makerworld.com/en/models/2032446-sa-6-air-defence-missile-launcher-vehicle-1-35"
   },
   {
@@ -624,7 +624,7 @@ export const kits: Kit[] = [
     "filamentGrams": 3,
     "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USf9aebaca09a674/design/00cec0892eadb981.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USf9aebaca09a674/design/9006c41b22296aef.jpg",
     "url": "https://makerworld.com/en/models/3452849-glue-free-assembly-tiger-ii-tank-1-350-scale"
   },
   {
@@ -708,7 +708,7 @@ export const kits: Kit[] = [
     "filamentGrams": 66,
     "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USef2c07a3a5a694/design/e01d77c59b7b63e7.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USef2c07a3a5a694/design/b5af0d9a83499c29.jpg",
     "url": "https://makerworld.com/en/models/3136769-jagdtiger-tank-destroyer-with-movable-barrel-1-72"
   },
   {
@@ -736,7 +736,7 @@ export const kits: Kit[] = [
     "filamentGrams": 603,
     "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US808be04ab58b44/design/2788edf9e48d2ff2.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US808be04ab58b44/design/d0cfb64fdc7237e4.jpg",
     "url": "https://makerworld.com/en/models/3015312-flakmaus-twin-barrel-anti-aircraft-gun-1-35-scale"
   },
   {
@@ -750,7 +750,7 @@ export const kits: Kit[] = [
     "filamentGrams": 198,
     "colours": ["Turquoise", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USa8bec683f5dfa0/design/ce4f3445ef4d64a2.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USa8bec683f5dfa0/design/c9cbdd497b712110.jpg",
     "url": "https://makerworld.com/en/models/2833231-flakpanzer-iv-wirbelwind-anti-aircraft-tank-1-35"
   },
   {
@@ -764,7 +764,7 @@ export const kits: Kit[] = [
     "filamentGrams": 234,
     "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US1708bd9ad201e5/design/2025-11-13_e8e36790dd42e.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US1708bd9ad201e5/design/2025-11-13_f703fd2f3fb758.jpg",
     "url": "https://makerworld.com/en/models/1993871-su-152-self-propelled-heavy-howitzer-1-35-scale"
   },
   {
@@ -820,7 +820,7 @@ export const kits: Kit[] = [
     "filamentGrams": 386,
     "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USff50883a8a0c6c/design/2025-08-13_a664a5072efd4.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USff50883a8a0c6c/design/2025-07-19_78dbbb0dacf528.jpg",
     "url": "https://makerworld.com/en/models/1620118-sturmtiger-assault-gun-1-35-scale-with-movable-bar"
   },
   {
@@ -834,7 +834,7 @@ export const kits: Kit[] = [
     "filamentGrams": 270,
     "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USa6ea5c9aa8110d/design/2025-08-26_a64e4a970e9eb8.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USa6ea5c9aa8110d/design/2025-07-08_f011a9c13d2e5.jpg",
     "url": "https://makerworld.com/en/models/1587434-jagdpanther-tank-destroyer-1-35-hunting-panther"
   },
   {
@@ -848,7 +848,7 @@ export const kits: Kit[] = [
     "filamentGrams": 390,
     "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USe3c3fd8791095a/design/2025-06-19_2b67522fbb738.png",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USe3c3fd8791095a/design/2025-06-19_b35ae7aadba68.jpg",
     "url": "https://makerworld.com/en/models/1533631-jagdpanzer-e100-super-heavy-tank-destroyer-1-35"
   },
   {
@@ -932,7 +932,7 @@ export const kits: Kit[] = [
     "filamentGrams": 440,
     "colours": ["Grey"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US78443d3e9107ca/design/2025-09-20_3e650cd7a56f1.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US78443d3e9107ca/design/2025-09-20_690a4c5535b7.jpeg",
     "url": "https://makerworld.com/en/models/1459311-e100-super-heavy-tank-1-35-germany-world-war-ii"
   },
   {
@@ -946,7 +946,7 @@ export const kits: Kit[] = [
     "filamentGrams": 213,
     "colours": ["Army green"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US8474f1022c82e6/design/2025-07-08_5065bbe031cf2.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US8474f1022c82e6/design/2025-06-16_ad5e56261598a.jpg",
     "url": "https://makerworld.com/en/models/1499274-t34-medium-tank-1-35-t-34-76-soviet-union"
   },
   {
@@ -1002,7 +1002,7 @@ export const kits: Kit[] = [
     "filamentGrams": 195,
     "colours": ["Khaki", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US8facea8f7a92b8/design/2025-08-19_144899eb2f90e.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US8facea8f7a92b8/design/2025-08-18_1a6a73490a9d58.png",
     "url": "https://makerworld.com/en/models/1712774-m3-lee-medium-tank-1-35-scale-usa"
   },
   {
@@ -1030,7 +1030,7 @@ export const kits: Kit[] = [
     "filamentGrams": 297,
     "colours": ["Pink", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US6986977500eba8/design/2025-09-05_6945f8465be408.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US6986977500eba8/design/2025-09-04_ccbb55ea72f6e.jpeg",
     "url": "https://makerworld.com/en/models/1764555-panther-f-medium-tank-pz-kpfw-v-ausf-f-1-35-scale"
   },
   {
@@ -1058,7 +1058,7 @@ export const kits: Kit[] = [
     "filamentGrams": 410,
     "colours": ["Pink", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USff472aa549fa06/design/2025-09-28_c18636d372689.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USff472aa549fa06/design/2025-09-25_431beca1516fa8.jpg",
     "url": "https://makerworld.com/en/models/1827260-tiger-ii-porsche-turret-with-mesh-side-skirts-1-35"
   },
   {
@@ -1072,7 +1072,7 @@ export const kits: Kit[] = [
     "filamentGrams": 284,
     "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US82cac2f0a4b3cb/design/2025-11-01_58c22d239629e8.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US82cac2f0a4b3cb/design/2025-11-01_be27f84c4e977.jpg",
     "url": "https://makerworld.com/en/models/1948678-kv-2-heavy-tank-movable-wheels-cannon-1-35-scale"
   },
   {
@@ -1114,7 +1114,7 @@ export const kits: Kit[] = [
     "filamentGrams": 331,
     "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US204d414a216fbc/design/a9a3981494923c2e.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US204d414a216fbc/design/f0b535da670206d5.jpg",
     "url": "https://makerworld.com/en/models/2211569-ztq-15-light-tank-with-movable-wheel-1-35-china"
   },
   {
@@ -1128,7 +1128,7 @@ export const kits: Kit[] = [
     "filamentGrams": 304,
     "colours": ["Sand", "Black", "White"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USe80e6d6a25668d/design/32cf80c7313590b7.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USe80e6d6a25668d/design/7209134737eeeb39.jpg",
     "url": "https://makerworld.com/en/models/2439963-t26e4-super-pershing-united-states-army-1-35-scale"
   },
   {
@@ -1142,7 +1142,7 @@ export const kits: Kit[] = [
     "filamentGrams": 177,
     "colours": ["Khaki", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US2d8253fdb20560/izb2wxabf7/design/f46c535c8f59ced4.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US2d8253fdb20560/izb2wxabf7/design/74762186d9a72faf.webp",
     "url": "https://makerworld.com/en/models/2979261-panzer-iv-ausf-f1-heavy-armour-variant-1-35-scale"
   },
   {
@@ -1156,7 +1156,7 @@ export const kits: Kit[] = [
     "filamentGrams": 193,
     "colours": ["Army green", "Black", "White"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US9b476aae4ebd19/design/618d24e9a040bbf5.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US9b476aae4ebd19/design/d4d95e54cdfecd00.jpg",
     "url": "https://makerworld.com/en/models/3096161-m24-chaffee-light-tank-united-states-1-35-scale"
   },
   {
@@ -1170,7 +1170,7 @@ export const kits: Kit[] = [
     "filamentGrams": 348,
     "colours": ["Army green", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USc828625b03d9e7/design/3867af73b5631f7b.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USc828625b03d9e7/design/bbb7db6d4dc994fa.jpg",
     "url": "https://makerworld.com/en/models/3285795-kv-2-2-2-meme-triple-152-mm-gun-1-35-scale"
   },
   {
@@ -1184,7 +1184,7 @@ export const kits: Kit[] = [
     "filamentGrams": 343,
     "colours": ["Sand", "Black", "Blue grey"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US7d799de975d07a/design/ca47a80f2b052660.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US7d799de975d07a/design/7a978517b5ca79d5.jpg",
     "url": "https://makerworld.com/en/models/3158203-ztq-15-light-tank-cage-armor-1-35-scale-china"
   },
   {
@@ -1212,7 +1212,7 @@ export const kits: Kit[] = [
     "filamentGrams": 326,
     "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US5bc9c423884bbc/amytev43wi/design/70b8de03c1a0fa2d.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US5bc9c423884bbc/amytev43wi/design/c0b35d4d666edc70.webp",
     "url": "https://makerworld.com/en/models/2399387-mark-iv-male-heavy-tank-wwi-britain-1-35-scale"
   },
   {
@@ -1226,7 +1226,7 @@ export const kits: Kit[] = [
     "filamentGrams": 275,
     "colours": ["Army green", "Black", "White"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/USc0d464dc681544/i1nou04lli/design/a8e0734412d92d8a.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/USc0d464dc681544/i1nou04lli/design/95fc25097b189e3f.webp",
     "url": "https://makerworld.com/en/models/2338301-m26-pershing-tank-united-states-army-1-35-scale"
   },
   {
@@ -1254,7 +1254,7 @@ export const kits: Kit[] = [
     "filamentGrams": 269,
     "colours": ["Army green", "Black", "Sand"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/USd521646a2b841f/design/2025-07-20_b0f872a87e4b38.png",
+    "image": "https://makerworld.bblmw.com/makerworld/model/USd521646a2b841f/design/2025-07-14_6e8e05e8f27c4.jpg",
     "url": "https://makerworld.com/en/models/1607303-m4a3e8-sherman-fury-medium-tank-usa-1-35-scale"
   },
   {
@@ -1324,7 +1324,7 @@ export const kits: Kit[] = [
     "filamentGrams": 211,
     "colours": ["Grey", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/US2be4a28abb6838/design/49f0cb034e9a4669.jpg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/US2be4a28abb6838/design/0155349c76347b24.jpg",
     "url": "https://makerworld.com/en/models/2789649-panzer-iv-tank-ausf-h-with-side-skirts-1-35-scale"
   },
   {
@@ -1352,7 +1352,7 @@ export const kits: Kit[] = [
     "filamentGrams": 358,
     "colours": ["Sand", "Black"],
     "license": "Standard Digital File",
-    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US1ca1e6cbe5f3a1/t4bcf5ur2n/design/51cb6cc29d35ed8d.jpeg",
+    "image": "https://makerworld.bblmw.com/makerworld/model/890307552/US1ca1e6cbe5f3a1/t4bcf5ur2n/design/d02fc4cb14f6aa05.jpg",
     "url": "https://makerworld.com/en/models/2552347-tiger-i-ausf-e-heavy-tank-remastered-1-35-scale"
   },
   {

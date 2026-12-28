@@ -1,8 +1,8 @@
 /**
- * Extra photos for each card kit's gallery, keyed by kit slug and shown after the kit's cover photo (`Kit.image`).
+ * Extra photos for each card kit's gallery, keyed by kit slug and shown after the kit's main photo (`Kit.image`).
  *
  * These are the designers' own photos, hosted by MakerWorld. A bare file name sits in the
- * same folder as the cover; anything else is a full URL.
+ * same folder as the main photo; anything else is a full URL.
  *
  * LICENCE WARNING: like the models (see kits.ts), the photos belong to the designers. Get their permission before
  * using them to sell prints, or replace them with photos of your own prints: put the files in public/kits/ and
@@ -12,10 +12,10 @@ import type { Kit } from "./kits";
 
 const extraPhotos: Record<string, string[]> = {
   "p51d-mustang-plane-kit-card": [
+    "2025-06-12_3ad15884fd9068.gif",
     "2025-06-12_dc412fef032618.png",
     "2025-06-12_79ff69e638f97.png",
     "2025-06-12_8c596453cee13.png",
-    "2025-06-12_86e9ed648aaba8.png",
     "2025-06-12_b456591494db88.png",
     "2025-06-12_c1bf8056e3ea58.png",
     "2025-06-12_511957606bd938.png",
@@ -37,19 +37,19 @@ const extraPhotos: Record<string, string[]> = {
     "ce5ec045c2aafc01.jpg",
   ],
   "b-29-plane-kit-card": [
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/1b7d94d1cf914055.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/0b77dcb648b4d881.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/bcbba1d4dd8fe066.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US539503e822fa87/c4e6vab875/design/2036ac64c1d91901.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/US539503e822fa87/design/2025-07-30_02d3f5d7b2391.jpg",
+    "1b7d94d1cf914055.jpg",
+    "bcbba1d4dd8fe066.jpg",
+    "2036ac64c1d91901.jpg",
   ],
   "sr-71-plane-kit-card": [
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc5210d53895b23/bcvy715v3j/design/9c9b477e0ab0e835.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc5210d53895b23/bcvy715v3j/design/ee22230723043203.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc5210d53895b23/bcvy715v3j/design/5fdc3e3943833a4c.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/USc5210d53895b23/bcvy715v3j/design/50c24ae74a20de12.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/USc5210d53895b23/design/2024-02-22_67a70a019bbf2.jpg",
+    "ee22230723043203.jpg",
+    "5fdc3e3943833a4c.jpg",
+    "50c24ae74a20de12.jpg",
   ],
   "sherman-m4a1-medium-tank-united-states-army-1-35": [
-    "4f5b0819572f5f04.jpg",
+    "b83236d441a84766.jpg",
     "260a36701424e34e.jpg",
     "c8b31f4cf5761556.jpg",
     "f3ffd3440adeef86.jpg",
@@ -58,10 +58,10 @@ const extraPhotos: Record<string, string[]> = {
     "dbd9609a72ae75c1.jpg",
   ],
   "u-2-dragon-lady-snapkit-masterbuilds": [
+    "e9b1f7a54f1de50b.png",
     "8b51b0875ad00396.png",
     "6a35cc651a186277.png",
     "56ccc19e794561cb.png",
-    "daa81b3f0a6fb4f3.png",
     "e2542462daaa9fb9.png",
     "62b5aee74b5583ad.png",
   ],
@@ -71,8 +71,8 @@ const extraPhotos: Record<string, string[]> = {
     "2024-03-12_698cae3775114.jpeg",
   ],
   "delorean-dmc-12-back-to-the-future-kit-card": [
+    "2024-03-23_2f3d784454316.png",
     "2024-04-25_667df7b7aaf17.png",
-    "2024-03-23_386c7dff4d853.jpg",
     "2024-03-17_778bf3637e422.jpg",
     "2024-03-21_a9fe715f93027.jpeg",
   ],
@@ -94,10 +94,10 @@ const extraPhotos: Record<string, string[]> = {
     "f959d8bd499c274f.jpg",
   ],
   "mass-effect-1-m35-mako": [
-    "2025-09-04_dfaaba7060c4f.jpg",
+    "2025-09-04_65562343f6e5b.jpg",
   ],
   "heavy-transport-series-2-3-tube-transport-kitcard": [
-    "2025-05-27_d0b45c7e6837a8.png",
+    "2025-05-27_35b19a7670b89.png",
     "2025-05-27_d66433b9c3813.png",
     "2025-05-27_9734d723c9777.png",
   ],
@@ -111,9 +111,9 @@ const extraPhotos: Record<string, string[]> = {
     "e3638ec0cf32dbe3.jpg",
   ],
   "v-22-tiltrotor-kit-card": [
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US2cfe084f1430a1/7naci4ehfy/design/b2d0290d49573112.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US2cfe084f1430a1/7naci4ehfy/design/accbd5ee14f1b7be.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US2cfe084f1430a1/7naci4ehfy/design/c6dd0a2f558c5435.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/US2cfe084f1430a1/design/2025-05-21_bd46458ea3a9e8.gif",
+    "accbd5ee14f1b7be.jpg",
+    "c6dd0a2f558c5435.jpg",
   ],
   "beta-montecarlo-group-5-inspired-kitcard-1-32": [
     "2449f28b2d88979c.jpg",
@@ -125,17 +125,17 @@ const extraPhotos: Record<string, string[]> = {
     "97a502dd3b827bda.jpg",
   ],
   "ch-47-chinook-helicopter-kit-card": [
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US7806938dd95ed0/dykgf2bvaq/design/13b065614963ad19.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US7806938dd95ed0/dykgf2bvaq/design/4bf2301e0fb01a65.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US7806938dd95ed0/dykgf2bvaq/design/655eeee446e62780.jpg",
-    "https://makerworld.bblmw.com/makerworld/model/1333957998/US7806938dd95ed0/dykgf2bvaq/design/293bfb3507ce2003.jpg",
+    "https://makerworld.bblmw.com/makerworld/model/US7806938dd95ed0/design/2420657f1f23f079.jpg",
+    "13b065614963ad19.jpg",
+    "4bf2301e0fb01a65.jpg",
+    "293bfb3507ce2003.jpg",
   ],
   "volvo-fh-16-750-truck-kit-card": [
     "6755ef485bdb2107.jpg",
     "f5d3a2b2158cf487.jpg",
   ],
   "sherman-m4a4-kitcard": [
-    "2025-08-24_da8115b5dca43.png",
+    "2025-08-24_7212fbc492649.png",
   ],
   "037-inspired-kit-card-1-32-scale": [
     "1ec8982767c9d45e.jpg",
@@ -158,16 +158,16 @@ const extraPhotos: Record<string, string[]> = {
     "623284e10a7b400b.jpg",
   ],
   "b-17-flying-fortress-plane-kit-card": [
+    "2025-07-24_5645aa8dc3ab48.jpg",
     "2025-07-24_e4e4e879510098.jpg",
     "2025-07-24_c0b222b54b9f58.jpg",
-    "2025-07-24_82e986805a96f.jpg",
     "2025-07-24_18fe2696418de.jpg",
     "2025-07-24_d1374f290249f8.jpg",
   ],
   "f-14-tomcat-plane-kit-card": [
+    "2025-02-27_d5938aa4f9edb.gif",
     "2025-02-27_e0465ae489623.jpg",
     "2025-02-27_8af96c8aae5e6.jpg",
-    "2025-02-27_6509b72ccc612.jpg",
     "2025-02-27_838354d8e7f13.jpg",
     "2025-02-27_d5e3d666d28de.jpg",
     "2025-02-27_bacb83d95654c.jpg",
@@ -183,7 +183,7 @@ const extraPhotos: Record<string, string[]> = {
     "https://makerworld.bblmw.com/makerworld/model/2086957173/US10af943b9b4d8c/jr9qvpf8qp/design/222eb9dbd3597baa.jpg",
   ],
   "video-game-kit-card": [
-    "fb7e1b800196f450.jpg",
+    "e6508bd352a9b396.jpg",
     "364c5150979342d9.jpg",
     "9905da96cdfc5dfb.jpg",
   ],
@@ -207,8 +207,8 @@ const extraPhotos: Record<string, string[]> = {
     "ffc3a85ea571ac8c.png",
   ],
   "uss-perry-class-guided-missile-frigate-1-350-scale": [
+    "2025-10-08_c0f5061d46c3a.jpeg",
     "60a83281dd6d89bc.webp",
-    "26032c40d0ce62df.webp",
     "95c1ed7943d159f9.webp",
     "4bdc19b09b0b45fb.webp",
     "5c4875c867a02028.webp",
@@ -216,7 +216,7 @@ const extraPhotos: Record<string, string[]> = {
     "fa7ff130c0e33f86.webp",
   ],
   "sa-6-air-defence-missile-launcher-vehicle-1-35": [
-    "2025-12-18_5efe22432f4da.jpg",
+    "2025-12-01_e9c47c94601dc.jpeg",
     "2025-11-23_3ca84ed5d08038.jpg",
     "2025-11-23_769d0306f43d3.jpg",
     "2025-11-23_35a163fb414af8.jpg",
@@ -225,7 +225,7 @@ const extraPhotos: Record<string, string[]> = {
     "2025-11-23_517b99d867c7e.jpg",
   ],
   "glue-free-assembly-tiger-ii-tank-1-350-scale": [
-    "9006c41b22296aef.jpg",
+    "00cec0892eadb981.jpeg",
     "b6ef131b51753815.jpg",
     "974dea98f92e3ad0.jpg",
     "8254ff79c3909b79.jpg",
@@ -277,11 +277,11 @@ const extraPhotos: Record<string, string[]> = {
     "64bec3db78cdf67f.jpg",
   ],
   "jagdtiger-tank-destroyer-with-movable-barrel-1-72": [
+    "e01d77c59b7b63e7.jpg",
     "669ccccecc65ea22.jpg",
     "e138373af83f2405.jpg",
     "3f705509dd3cc4f7.jpg",
     "e2389bdeb0670267.jpg",
-    "b5af0d9a83499c29.jpg",
     "9ac28ca0234662f0.jpg",
     "afb2d4c16c382fc7.jpg",
   ],
@@ -295,7 +295,7 @@ const extraPhotos: Record<string, string[]> = {
     "19f483f96defc84f.jpg",
   ],
   "flakmaus-twin-barrel-anti-aircraft-gun-1-35-scale": [
-    "d0cfb64fdc7237e4.jpg",
+    "2788edf9e48d2ff2.jpeg",
     "1fda6adf4891192a.jpg",
     "16458dd6c1e01499.jpg",
     "e3bf02a17cc6c5be.jpg",
@@ -304,16 +304,16 @@ const extraPhotos: Record<string, string[]> = {
     "c2563e74e006c236.jpg",
   ],
   "flakpanzer-iv-wirbelwind-anti-aircraft-tank-1-35": [
+    "ce4f3445ef4d64a2.jpg",
     "4936f3b0217a4832.jpg",
     "b87c72b471711af8.jpg",
     "50b158bae5db4e86.jpg",
     "24e87f4722cbcb72.jpg",
     "26c50437b598e493.jpg",
-    "c9cbdd497b712110.jpg",
     "0ba1b690df3be56d.jpg",
   ],
   "su-152-self-propelled-heavy-howitzer-1-35-scale": [
-    "2025-11-13_f703fd2f3fb758.jpg",
+    "2025-11-13_e8e36790dd42e.jpg",
     "2025-11-13_411ac28bfa322.jpg",
     "2025-11-13_620fe8a3601a3.jpg",
     "2025-11-13_694c5b513f1638.jpg",
@@ -348,16 +348,16 @@ const extraPhotos: Record<string, string[]> = {
     "2025-11-13_f94a4b84b3261.jpeg",
   ],
   "sturmtiger-assault-gun-1-35-scale-with-movable-bar": [
+    "2025-08-13_a664a5072efd4.jpeg",
     "2025-07-19_230c35abd9b208.jpg",
     "2025-07-19_e04a3b04030968.jpg",
     "2025-07-19_f9e892c2f2bd38.jpg",
     "2025-07-19_7c0c0b32e78fa8.jpg",
     "2025-07-19_1e4785a25e3ed.jpg",
-    "2025-07-19_78dbbb0dacf528.jpg",
     "2025-11-13_5b3d89d3d83b68.jpeg",
   ],
   "jagdpanther-tank-destroyer-1-35-hunting-panther": [
-    "2025-07-08_f011a9c13d2e5.jpg",
+    "2025-08-26_a64e4a970e9eb8.jpeg",
     "2025-07-08_2c81c9c32bdca8.jpg",
     "2025-07-08_7fcebc8b4dd228.jpg",
     "2025-07-08_5e4fd370f71228.jpg",
@@ -366,7 +366,7 @@ const extraPhotos: Record<string, string[]> = {
     "2025-11-13_4a42d5001cce58.jpeg",
   ],
   "jagdpanzer-e100-super-heavy-tank-destroyer-1-35": [
-    "2025-06-19_b35ae7aadba68.jpg",
+    "2025-06-19_2b67522fbb738.png",
     "2025-06-19_474cb0b6b9cd98.jpg",
     "2025-06-19_99be9f530c1fb8.jpg",
     "2025-06-19_3556ea73b440b8.jpg",
@@ -418,16 +418,16 @@ const extraPhotos: Record<string, string[]> = {
     "602e96ece5e27742.jpeg",
   ],
   "e100-super-heavy-tank-1-35-germany-world-war-ii": [
+    "2025-09-20_3e650cd7a56f1.jpeg",
     "2025-05-27_52be7fb94d09c.gif",
     "2025-09-20_458bf9b7e0594.jpeg",
-    "2025-09-20_690a4c5535b7.jpeg",
     "2025-09-20_ff984aa38b2418.jpeg",
     "2025-09-20_c304125c576898.jpeg",
     "2025-09-20_8ffaee24177de.jpeg",
     "2025-11-13_cf018202be93b.jpeg",
   ],
   "t34-medium-tank-1-35-t-34-76-soviet-union": [
-    "2025-06-16_ad5e56261598a.jpg",
+    "2025-07-08_5065bbe031cf2.jpg",
     "2025-06-16_8b844d7cc10cc8.jpg",
     "2025-06-16_47590ec3060da8.jpg",
     "2025-06-08_3af4b94a48953.jpg",
@@ -463,12 +463,12 @@ const extraPhotos: Record<string, string[]> = {
     "2025-11-13_ed0be24ad58f28.jpeg",
   ],
   "m3-lee-medium-tank-1-35-scale-usa": [
+    "2025-08-19_144899eb2f90e.jpeg",
     "2025-08-18_0060f9de06b8e.png",
     "2025-08-18_3935c719753d38.png",
     "2025-08-18_5b6ca4c4730d5.png",
     "2025-08-18_af46b13077a478.png",
     "2025-08-18_11a9d3a5fdbef.png",
-    "2025-08-18_1a6a73490a9d58.png",
     "2025-11-13_f7dc940115dc78.jpeg",
   ],
   "ztz-99a-main-battle-tank-1-35-scale-china": [
@@ -481,12 +481,12 @@ const extraPhotos: Record<string, string[]> = {
     "2025-11-13_7503d9195904a.jpeg",
   ],
   "panther-f-medium-tank-pz-kpfw-v-ausf-f-1-35-scale": [
+    "2025-09-05_6945f8465be408.jpeg",
     "2025-09-04_582e8dd591fbd.jpg",
     "2025-09-04_4f203f68ac8cb8.jpg",
     "2025-09-04_e6721ee264cbe.jpg",
     "2025-09-04_1d041a68315ad.jpg",
     "2025-09-04_cf6ebd55af1688.jpg",
-    "2025-09-04_ccbb55ea72f6e.jpeg",
     "2025-11-13_7cded9c3837208.jpeg",
   ],
   "tiger-ii-heavy-tank-1-35-scale-tiger-2-king-tiger": [
@@ -499,17 +499,17 @@ const extraPhotos: Record<string, string[]> = {
     "2025-11-13_c8debf915dc6d8.jpeg",
   ],
   "tiger-ii-porsche-turret-with-mesh-side-skirts-1-35": [
+    "2025-09-28_c18636d372689.jpeg",
     "2025-09-25_4b5f048405e18.jpg",
     "2025-09-25_d30539f70b56.jpg",
     "2025-09-25_0de7172b7acc8.jpg",
     "2025-09-25_1e5445816c0858.jpg",
-    "2025-09-25_431beca1516fa8.jpg",
     "2025-09-25_4a227c7e689f08.jpg",
     "2025-11-13_a93249b78c5de.jpeg",
   ],
   "kv-2-heavy-tank-movable-wheels-cannon-1-35-scale": [
+    "2025-11-01_58c22d239629e8.jpg",
     "2025-11-01_0cbf0b073361a8.jpeg",
-    "2025-11-01_be27f84c4e977.jpg",
     "2025-11-01_58e62f2d532318.jpg",
     "2025-11-01_d75d42510c3a98.jpg",
     "2025-11-01_70b1db4bef5f5.jpg",
@@ -535,8 +535,8 @@ const extraPhotos: Record<string, string[]> = {
     "2025-12-28_61da880dbc23b8.jpg",
   ],
   "ztq-15-light-tank-with-movable-wheel-1-35-china": [
+    "a9a3981494923c2e.jpg",
     "d572213143cb9d6a.jpg",
-    "f0b535da670206d5.jpg",
     "5753f783849a7fe1.jpg",
     "f3de3a17ec94ab6d.jpg",
     "2026-01-07_d1ad56237e58d.jpg",
@@ -544,8 +544,8 @@ const extraPhotos: Record<string, string[]> = {
     "7bbd6d42dfff0fc9.jpg",
   ],
   "t26e4-super-pershing-united-states-army-1-35-scale": [
+    "32cf80c7313590b7.jpg",
     "475d333d29100d3f.jpg",
-    "7209134737eeeb39.jpg",
     "17c3c4c5a23c1923.jpg",
     "aeb1e5b44b27b41d.jpg",
     "3c1b143b617121e9.jpg",
@@ -553,26 +553,26 @@ const extraPhotos: Record<string, string[]> = {
     "bcdb60735b117f0d.jpg",
   ],
   "panzer-iv-ausf-f1-heavy-armour-variant-1-35-scale": [
+    "f46c535c8f59ced4.jpg",
     "6c7ac9301c8d27a4.webp",
     "9778dd50cbddd8e7.webp",
     "7c89b2b6f85d580a.webp",
     "16262d32d409d457.webp",
     "d2bfe9e960c28efc.webp",
-    "74762186d9a72faf.webp",
     "92363430d567aa07.webp",
   ],
   "m24-chaffee-light-tank-united-states-1-35-scale": [
+    "618d24e9a040bbf5.jpg",
     "6b6f4de31550fe1d.jpg",
     "86b16c598ac6edc6.jpg",
-    "d4d95e54cdfecd00.jpg",
     "82af221b8f482b9e.jpg",
     "8001480eb0373ee5.jpg",
     "e5d94ff7ea16a5f0.jpg",
     "fac9e37f66233242.jpg",
   ],
   "kv-2-2-2-meme-triple-152-mm-gun-1-35-scale": [
+    "3867af73b5631f7b.jpg",
     "aa78ca922c0ab8c6.jpg",
-    "bbb7db6d4dc994fa.jpg",
     "437e28337633a949.jpg",
     "3a66d9b520642d3b.jpg",
     "a215cce5e5362345.jpg",
@@ -580,12 +580,12 @@ const extraPhotos: Record<string, string[]> = {
     "55b763089984324a.jpg",
   ],
   "ztq-15-light-tank-cage-armor-1-35-scale-china": [
+    "ca47a80f2b052660.jpeg",
     "3d42200010f51e94.jpg",
     "b2cdf6267d3bfde4.jpg",
     "dfaa73a120787e91.jpg",
     "b8325f7fe8a07231.jpg",
     "920669181a785980.jpg",
-    "7a978517b5ca79d5.jpg",
     "547a068fa95f9e2e.jpg",
   ],
   "french-leclerc-tank-movable-gun-barrel-1-35-scale": [
@@ -598,7 +598,7 @@ const extraPhotos: Record<string, string[]> = {
     "f78b67ba4aa8e337.jpg",
   ],
   "mark-iv-male-heavy-tank-wwi-britain-1-35-scale": [
-    "c0b35d4d666edc70.webp",
+    "70b8de03c1a0fa2d.jpg",
     "71d5909eaf4d0921.webp",
     "368e01914b43a8b7.webp",
     "d21c810147c1961d.webp",
@@ -607,7 +607,7 @@ const extraPhotos: Record<string, string[]> = {
     "5c95ddb82b3d1aec.webp",
   ],
   "m26-pershing-tank-united-states-army-1-35-scale": [
-    "95fc25097b189e3f.webp",
+    "a8e0734412d92d8a.jpg",
     "69f392084fe8e631.webp",
     "9fe799c2903f188f.webp",
     "8739f01cd971a44d.webp",
@@ -625,8 +625,8 @@ const extraPhotos: Record<string, string[]> = {
     "2025-10-26_152631a990449.jpg",
   ],
   "m4a3e8-sherman-fury-medium-tank-usa-1-35-scale": [
+    "2025-07-20_b0f872a87e4b38.png",
     "2025-07-14_7757c3f6038fe.jpg",
-    "2025-07-14_6e8e05e8f27c4.jpg",
     "2025-07-14_7af90df3db808.jpg",
     "2025-07-14_17b4accca570a.jpg",
     "2025-07-14_7cb85f53d46a48.jpg",
@@ -670,11 +670,11 @@ const extraPhotos: Record<string, string[]> = {
     "3f27c1ac9014edec.webp",
   ],
   "panzer-iv-tank-ausf-h-with-side-skirts-1-35-scale": [
+    "49f0cb034e9a4669.jpg",
     "9d2a81b9b9e5ff30.jpg",
     "df9df83ef03df420.jpg",
     "ccb9f23562554d2b.jpg",
     "9defeb746ec4e174.jpg",
-    "0155349c76347b24.jpg",
     "96435ca495b64be0.jpg",
     "70a7a1e9f63990d5.jpg",
   ],
@@ -688,11 +688,11 @@ const extraPhotos: Record<string, string[]> = {
     "e285dde7fef0db51.jpg",
   ],
   "tiger-i-ausf-e-heavy-tank-remastered-1-35-scale": [
+    "51cb6cc29d35ed8d.jpeg",
     "ee4e4edc3c5cd921.jpg",
     "27bd6a9e3e2ddb43.jpg",
     "4b891728b2d48ef0.jpg",
     "8cbe0201fb29c549.jpg",
-    "d02fc4cb14f6aa05.jpg",
     "fbd5c02bb8557b90.jpg",
     "01849037c90a0cf2.jpg",
   ],
@@ -706,7 +706,7 @@ const extraPhotos: Record<string, string[]> = {
     "2025-11-13_051619c5c6c368.jpeg",
   ],
   "heavy-transport-series-1-3-lowbed-truck-kit-card": [
-    "2025-05-27_85c7be56e1cc58.png",
+    "2025-05-27_990bf507adaf88.png",
     "2025-05-27_d8f864d506f368.png",
     "2025-05-27_8d13eda058331.png",
   ],
@@ -727,7 +727,7 @@ const extraPhotos: Record<string, string[]> = {
     "2025-05-29_7da02dd52a6bd8.jpg",
   ],
   "x-wing-kit-card": [
-    "2025-08-15_7d28c773309fb.png",
+    "2025-08-15_d0b4c8cd4e4d98.png",
     "2025-08-15_3ba84b7ce79378.png",
     "2025-08-15_b968d9402327d8.jpg",
   ],
@@ -736,7 +736,7 @@ const extraPhotos: Record<string, string[]> = {
     "2025-03-20_616d4405570eb.jpg",
   ],
   "normandy-sr2-kit-card": [
-    "464691b9dd4d4422.jpg",
+    "586798bfced25c59.jpg",
     "e91fcb8cca717660.jpg",
     "0180a4090b2c9698.jpg",
     "7fb1613c224e3499.jpg",
@@ -744,17 +744,20 @@ const extraPhotos: Record<string, string[]> = {
   ],
 };
 
-/** Every photo of a kit, cover first. */
+/** Every photo of a kit, main photo first. */
 export function kitGallery(kit: Kit): string[] {
   const folder = kit.image.slice(0, kit.image.lastIndexOf("/") + 1);
   const extras = extraPhotos[kit.slug] ?? [];
   return [kit.image, ...extras.map((photo) => (photo.includes("/") ? photo : folder + photo))];
 }
 
-/** A photo scaled down by MakerWorld's image server. Local photos are returned as they are. */
-export function photoUrl(src: string, width: number): string {
+/**
+ * A photo scaled down by MakerWorld's image server. Local photos are returned as they are.
+ * `still` turns an animated cover into a single frame at any width.
+ */
+export function photoUrl(src: string, width: number, still = false): string {
   if (src.startsWith("/")) return src;
   // Animated covers stay animated at full size; their thumbnails are a still frame.
-  if (src.endsWith(".gif")) return width > 400 ? src : `${src}?x-oss-process=image/resize,w_${width}/format,jpeg`;
+  if (src.endsWith(".gif")) return width > 400 && !still ? src : `${src}?x-oss-process=image/resize,w_${width}/format,jpeg`;
   return `${src}?x-oss-process=image/resize,w_${width}/format,webp`;
 }

@@ -278,8 +278,8 @@ code { background: var(--paper-2); border: 1.5px solid var(--ink); padding: 1px 
 @media (max-width: 420px) { .buy-buttons { grid-template-columns: 1fr; } }
 
 /* Free kit cards gallery (MakerWorld designs, shown but not sold) */
-.kit-img { aspect-ratio: 1; overflow: hidden; background: var(--paper-2); }
-.kit-img img { width: 100%; height: 100%; object-fit: cover; }
+.kit-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-2); }
+.kit-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .sticker-free { background: var(--mint); }
 .kit-by { margin: -4px 0 10px; color: var(--muted); font-weight: 700; font-size: .9rem; }
 .kit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -296,7 +296,7 @@ code { background: var(--paper-2); border: 1.5px solid var(--ink); padding: 1px 
 .gallery-next { right: 10px; }
 .gallery-count { position: absolute; right: 10px; bottom: 10px; border: 2px solid var(--ink); background: var(--paper); padding: 1px 9px; font-size: .8rem; font-weight: 800; }
 .gallery-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; margin: 18px 14px 10px; }
-.gallery-thumbs button { padding: 0; border: 2px solid var(--ink); background: var(--paper-2); aspect-ratio: 1; overflow: hidden; cursor: pointer; opacity: .65; }
+.gallery-thumbs button { padding: 0; border: 2px solid var(--ink); background: var(--paper-2); aspect-ratio: 4 / 3; overflow: hidden; cursor: pointer; opacity: .65; }
 .gallery-thumbs button:hover { opacity: 1; }
 .gallery-thumbs button[aria-current] { opacity: 1; outline: 3px solid var(--ink); }
 .gallery-thumbs img { width: 100%; height: 100%; object-fit: cover; }

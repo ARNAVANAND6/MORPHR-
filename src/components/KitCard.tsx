@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { kitPrice, type Kit } from "@/lib/kits";
+import { photoUrl } from "@/lib/kit-photos";
 import { formatINR } from "@/lib/format";
 import { KitColours } from "./KitColours";
 
@@ -9,7 +10,7 @@ export function KitCard({ kit }: { kit: Kit }) {
     <Link href={`/kits/${kit.slug}`} className="card">
       <div className="card-img kit-img">
         {/* Designer's photo, served by MakerWorld. */}
-        <img src={kit.image} alt={kit.name} loading="lazy" referrerPolicy="no-referrer" />
+        <img src={photoUrl(kit.image, 640, true)} alt={kit.name} loading="lazy" referrerPolicy="no-referrer" />
       </div>
       <div className="card-body">
         <span className="card-cat">{kit.group}</span>
