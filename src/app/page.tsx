@@ -1,15 +1,12 @@
 import Link from "next/link";
-import { kitGroups, kits } from "@/lib/kits";
-import { KitCard } from "@/components/KitCard";
+import { readKitQuery, type SearchParams } from "@/lib/kit-browse";
+import { KitBrowser } from "@/components/KitBrowser";
 
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ group?: string }>;
+  searchParams: Promise<SearchParams>;
 }) {
-  const { group } = await searchParams;
-  const list = group ? kits.filter((k) => k.group === group) : kits;
-
   return (
     <>
       <section className="container section">
@@ -38,28 +35,7 @@ export default async function Home({
       </section>
 
       <section id="shop" className="container section">
-        <div className="section-head">
-          <h2 className="display display-sm">
-            {group ?? "Card"} <em>kits</em>
-          </h2>
-          <div className="options">
-            <Link href="/#shop" className={`opt ${!group ? "opt-on" : ""}`}>All</Link>
-            {kitGroups.map((g) => (
-              <Link
-                key={g}
-                href={`/?group=${encodeURIComponent(g)}#shop`}
-                className={`opt ${group === g ? "opt-on" : ""}`}
-              >
-                {g}
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div className="grid">
-          {list.map((k) => (
-            <KitCard key={k.slug} kit={k} />
-          ))}
-        </div>
+        <KitBrowser query={readKitQuery(await searchParams)} path="/" title="Card" />
       </section>
 
       <section className="container section">
