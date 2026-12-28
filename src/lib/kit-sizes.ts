@@ -1,10 +1,10 @@
 /**
- * Finished size of each card kit, keyed by kit slug, for the default print profile the kit is priced from.
+ * Finished size of each card kit, keyed by kit slug, for the print profile the kit is priced from.
  *
  * MakerWorld has no size field, so every entry records where its figure comes from:
  * - "stated":   given by the designer or the print profile's author on the model's MakerWorld page
  * - "scale":    worked out from the stated scale and the real vehicle's published dimensions (approximate)
- * - "file":     measured from the 3MF of the default print profile
+ * - "file":     measured from the 3MF of that print profile
  * - "photo":    scaled from a part measured in the 3MF against the designer's photo of the finished model
  * - "buyers":   measured by people who printed it, in the model's MakerWorld comments
  *
@@ -45,6 +45,7 @@ export const kitSizes: Record<string, KitSize> = {
   "037-inspired-kit-card-1-32-scale": { size: "12.2 × 5.8 × 3.9 cm", axes: LWH, scale: "1:32", basis: "scale" }, // 3.915 × 1.85 × 1.245 m
 
   // Fuselage length measured in the file (Su-57: one-piece body with wings)
+  "f-14-tomcat-plane-kit-card": { size: "20 cm", axes: "length", basis: "file" },
   "b-29-plane-kit-card": { size: "20.9 cm", axes: "length", basis: "file" },
   "v-22-tiltrotor-kit-card": { size: "20.3 cm", axes: "length", basis: "file" },
   "ch-47-chinook-helicopter-kit-card": { size: "20.6 cm", axes: "fuselage length", basis: "file" },
@@ -59,6 +60,8 @@ export const kitSizes: Record<string, KitSize> = {
   "video-game-kit-card": { size: "17.4 × 14.2 cm", card: true, basis: "file" },
 
   // Torso (45.7 mm wide, 51.8 mm tall) and hips (40 mm wide) from the file, scaled against the front photo: 13.5 to 14.3 cm
+  // Truck, dolly, cradle and rear bogie added up in a straight line, scaled from the 10.5 cm tube and 1.45 cm wheels; within about 2 cm
+  "heavy-transport-series-2-3-tube-transport-kitcard": { size: "32 cm", axes: "length", basis: "photo" },
   "transformers-bruticus-set": { size: "14 cm", axes: "height", basis: "photo" },
 
   // Two buyers: "about 4 inches long by 2 inches", and 19 cm long when printed at 200%
