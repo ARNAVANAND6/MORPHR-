@@ -60,9 +60,9 @@ export const kitSizes: Record<string, KitSize> = {
   "video-game-kit-card": { size: "17.4 × 14.2 cm", card: true, basis: "file" },
 
   // Torso (45.7 mm wide, 51.8 mm tall) and hips (40 mm wide) from the file, scaled against the front photo: 13.5 to 14.3 cm
+  "transformers-bruticus-set": { size: "14 cm", axes: "height", basis: "photo" },
   // Truck, dolly, cradle and rear bogie added up in a straight line, scaled from the 10.5 cm tube and 1.45 cm wheels; within about 2 cm
   "heavy-transport-series-2-3-tube-transport-kitcard": { size: "32 cm", axes: "length", basis: "photo" },
-  "transformers-bruticus-set": { size: "14 cm", axes: "height", basis: "photo" },
 
   // Two buyers: "about 4 inches long by 2 inches", and 19 cm long when printed at 200%
   "formula-1-kit-card": { size: "9.5 × 5 cm", axes: "L × W", basis: "buyers" },
